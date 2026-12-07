@@ -1,3 +1,5 @@
+> 최신 개발 프롬프트는 [v2 Prompt Library](v2/PROMPTS.md)와 [Master](v2/prompts/MASTER.md)를 사용합니다. 아래 기존 v0.x 프롬프트는 역사적 참고용입니다.
+
 # 단계별 복사용 프롬프트
 
 현재 단계 링크를 열고 코드 블록 오른쪽의 복사 버튼을 눌러 사내 Codemate에 붙여넣습니다. 한 번에 한 단계를 진행합니다.

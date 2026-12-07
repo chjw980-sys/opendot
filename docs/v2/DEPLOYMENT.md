@@ -1,0 +1,8 @@
+# Windows distribution
+
+Installer EXE and Portable EXE are required outputs once package/build/policy prerequisites are verified. Prefer approved Electron NSIS + updater for installed mode if Electron selected; portable updates are separate verified replacement (do not claim auto-update works). PySide6 fallback package via approved PyInstaller and installer tool, with equivalent constraints. Portable does not automatically install startup or services. Runtime OpenCode prerequisite detected with a clear setup message; no embedded auth tokens.
+
+Store data under user-scoped approved application data folder; not next to install executable by default. Stable schema version, transactional migration, pre-upgrade backup, rollback policy including DB compatibility. Explicit uninstall option: preserve data or confirm deletion. Multi-instance protection and clean shutdown. UI assets bundled offline. No CDN, external fonts or analytics.
+
+Release pipeline: local build → tests → dependency/licenses inventory → authorized signing → artifact hash & signed manifest → approved internal release channel → staged rollout → health check / stop / rollback. Client pulls approved manifest; no remote shell, no arbitrary command distribution. Update opt-in/deferral, no mid-task forced restart; signature mismatch rejects. Portable verify then close process and replace executable with rollback copy. Test standard user, clean PC, DPI, offline, no developer tools, missing OpenCode, corrupted update, interrupted migration, old DB, and uninstall. 
+Public GitHub is for source design kit only, not internal binaries/data. No real packaging or distribution is claimed until confirmed.

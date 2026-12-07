@@ -1,3 +1,11 @@
+# 2026-12-08 · Design kit v2
+
+- Updated product requirements, architecture, memory/recommendation/Dream, security, deployment, QA and Phase 00–10 prompts.
+- Added original orbital brand assets, eight mascot and emoticon states, navigation/action SVGs, design tokens and offline mock preview.
+- Preserved original demo and historical test evidence. No runtime integration or production release claimed.
+
+---
+
 # 변경 이력
 
 ## 2026-12-07 · 문서 초안

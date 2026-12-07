@@ -1,3 +1,13 @@
+# OpenDot · 최신 개발 키트
+
+![OpenDot](docs/v2/design/assets/brand/wordmark-light.svg)
+
+**최신 제품 기준: [OpenDot 설계 패키지 v2](docs/v2/README.md)** · [마스터 프롬프트](docs/v2/prompts/MASTER.md) · [Phase별 프롬프트](docs/v2/PROMPTS.md) · [UI/UX](docs/v2/UI_UX.md) · [SVG 에셋](docs/v2/design/README.md) · [오프라인 시안](docs/v2/design/preview.html)
+
+기존 시안과 문서는 아래에 보존합니다. 최신 요구사항과 충돌할 때는 docs/v2 기준을 적용합니다. 실제 환경 검증은 미수행이며 Phase 00부터 시작합니다.
+
+---
+
 # OpenDot
 
 OpenDot은 사용자가 요청한 업무를 대화로 접수하고, 목표·진행 상태·근거·결과를 다시 확인할 수 있게 하는 사내 개인 업무 에이전트입니다. 이 패키지는 **독립 OpenDot 저장소에 넣을 개발 문서**입니다. 첫 개발 단계는 가상 데이터와 Mock Engine을 사용하는 UI/UX 프로토타입입니다.
