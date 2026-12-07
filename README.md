@@ -10,7 +10,7 @@ OpenDot은 사용자가 요청한 업무를 대화로 접수하고, 목표·진�
 
 ![대기·생각·작업·완료 캐릭터 비교](docs/design/states.png)
 
-[로고 PNG](docs/design/logo.png) · [오프라인 시안과 에셋 안내](docs/design/README.md) · [단계별 복사용 프롬프트](docs/PROMPTS.md)
+[두 번째 요청의 초안과 적용된 기억](docs/design/review.png) · [로고 PNG](docs/design/logo.png) · [오프라인 시안과 에셋 안내](docs/design/README.md) · [단계별 복사용 프롬프트](docs/PROMPTS.md)
 
 ## 사내에서 시작하기
 
