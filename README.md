@@ -2,10 +2,20 @@
 
 OpenDot은 사용자가 요청한 업무를 대화로 접수하고, 목표·진행 상태·근거·결과를 다시 확인할 수 있게 하는 사내 개인 업무 에이전트입니다. 이 패키지는 **독립 OpenDot 저장소에 넣을 개발 문서**입니다. 첫 개발 단계는 가상 데이터와 Mock Engine을 사용하는 UI/UX 프로토타입입니다.
 
+## 디자인 미리보기
+
+공유 채팅의 원본 코드 기반 재현본입니다. 아래 홈은 합성 업무와 Mock 연결을 표시합니다.
+
+![OpenDot 홈 화면](docs/design/home.png)
+
+![대기·생각·작업·완료 캐릭터 비교](docs/design/states.png)
+
+[로고 PNG](docs/design/logo.png) · [오프라인 시안과 에셋 안내](docs/design/README.md) · [단계별 복사용 프롬프트](docs/PROMPTS.md)
+
 ## 사내에서 시작하기
 
 1. 사내 Git의 별도 `OpenDot` 저장소를 VS Code에서 열고, 이 폴더의 `README.md`, `AGENTS.md`, `PROJECT_SPEC.md`, `ROADMAP.md`, `CHANGELOG.md`, `docs/`를 저장소 루트에 복사합니다. 기존 파일이 있다면 차이를 확인한 후 필요한 내용만 반영합니다.
-2. 사내 Codemate with OpenCode 채팅에 [단계별 프롬프트](docs/PROMPTS.md)의 **STEP 00** 코드 블록 하나를 붙여넣습니다. 경로나 변수명을 먼저 치환할 필요는 없습니다. 현재 작업 폴더와 승인된 실행 환경을 기준으로 확인합니다.
+2. 사내 Codemate with OpenCode 채팅에 [STEP 00 개별 프롬프트](docs/prompts/step-00.md)의 코드 블록 하나를 붙여넣습니다. 경로나 변수명을 먼저 치환할 필요는 없습니다. 현재 작업 폴더와 승인된 실행 환경을 기준으로 확인합니다.
 3. STEP 00 결과에서 UI 착수 가능 여부를 확인합니다. Mock 개발이 가능하면 V0.1과 V0.2를 진행합니다. 실제 사내 OpenCode를 호출할 권한과 방식은 V0.3 전까지 확인합니다.
 4. 이후 각 단계에서는 해당 코드 블록 하나만 붙여넣습니다. 새 채팅에서는 `새 세션에서 이어가기` 블록을 사용합니다. 단계 상태와 미해결 항목의 기준은 [개발 상태](docs/DEVELOPMENT_STATE.md)입니다.
 

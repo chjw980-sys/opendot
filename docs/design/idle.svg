@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 225">
+        <defs>
+          <radialGradient id="odambient"><stop offset="0%" stop-color="#8B7CF6" stop-opacity=".23"/><stop offset="100%" stop-color="#8B7CF6" stop-opacity="0"/></radialGradient>
+          <radialGradient id="odorb" cx="30%" cy="22%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="22%" stop-color="#DAD0FF"/><stop offset="58%" stop-color="#8B7CF6"/><stop offset="100%" stop-color="#332563"/></radialGradient>
+        </defs>
+        <ellipse cx="160" cy="111" rx="144" ry="110" fill="url(#odambient)"/>
+
+          <circle cx="160" cy="107" r="76" fill="none" stroke="#9C8BFC" stroke-opacity="0.08"/>
+
+          <circle cx="160" cy="107" r="91" fill="none" stroke="#9C8BFC" stroke-opacity="0.08"/>
+
+          <circle cx="160" cy="107" r="108" fill="none" stroke="#9C8BFC" stroke-opacity="0.08"/>
+
+        <ellipse cx="160" cy="107" rx="103" ry="31" transform="rotate(-30 160 107)" fill="none" stroke="#B8A8FF" stroke-opacity=".28"/>
+        <circle cx="160" cy="107" r="58" fill="url(#odorb)"/>
+        <ellipse cx="141" cy="82" rx="24" ry="15" transform="rotate(-30 141 82)" fill="#FFFFFF" opacity=".18"/>
+
+          <ellipse cx="146" cy="106" rx="3.5" ry="5" fill="#30264E"/><ellipse cx="174" cy="106" rx="3.5" ry="5" fill="#30264E"/>
+          <path d="M153 120 Q160 126 167 120" stroke="#30264E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+        <circle cx="240" cy="53" r="3" fill="#C7BAFF"/>
+        <circle cx="77" cy="159" r="2" fill="#C7BAFF" opacity=".65"/>
+        <circle cx="260" cy="155" r="2" fill="#C7BAFF" opacity=".5"/>
+      </svg>
