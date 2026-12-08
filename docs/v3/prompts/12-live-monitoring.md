@@ -1,5 +1,7 @@
 # Phase 12 · 실시간 프로젝트 관제와 완료 알림
 
+Companion 화면은 [Phase 12A 독립 프롬프트](12a-companion.md)로 구현하세요. 합성 UI 시험은 실제 연결 전에도 진행할 수 있습니다.
+
 아래 블록 전체를 사내 Codemate with OpenCode에 붙여넣으세요.
 
 ```text
