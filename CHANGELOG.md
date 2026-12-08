@@ -1,3 +1,7 @@
+# 2026-12-08 · V3 개발 설계
+
+- README에 여섯 기능과 실행·저장·배포 경계를 추가하고 Phase 11~20, 선행 감사, 마스터·재개 프롬프트를 연결했다.
+
 # 2026-12-08 · Design kit v2
 
 - Updated product requirements, architecture, memory/recommendation/Dream, security, deployment, QA and Phase 00–10 prompts.

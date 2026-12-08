@@ -1,3 +1,7 @@
+# V3 확장 작업 기준
+
+Phase 11~20은 docs/v3/ROADMAP.md와 해당 독립 프롬프트를 적용한다. 사내 구현이 있는 경우 선행 감사부터 시작한다. 아래의 V2 지침은 기반 단계에 적용한다.
+
 # 최신 작업 기준 (2026-12-08)
 
 **docs/v2/README.md와 docs/v2/PRD.md, docs/v2/ROADMAP.md, docs/v2/PROMPTS.md가 최신 명세다.** 아래 이전 지침과 충돌하면 최신 문서를 우선하고 보안 경계는 완화하지 않는다. 최근 OpenCode 대화 우선 동기화, 전체 허용 대화 기억, 유휴 Dream, 근거 기반 추천, 3모드, 한영·시스템 테마, Installer+Portable이 최신 방향이다. 기존 데모와 검증 기록은 보존한다. Phase 00부터 시작. 디자인은 docs/v2/design/README.md 및 docs/v2/UI_UX.md를 우선 읽는다. 공개 저장소에는 합성 데이터와 범용 설계만 기록한다.

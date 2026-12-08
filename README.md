@@ -2,9 +2,53 @@
 
 ![OpenDot](docs/v2/design/assets/brand/wordmark-light.svg)
 
-**최신 제품 기준: [OpenDot 설계 패키지 v2](docs/v2/README.md)** · [마스터 프롬프트](docs/v2/prompts/MASTER.md) · [Phase별 프롬프트](docs/v2/PROMPTS.md) · [UI/UX](docs/v2/UI_UX.md) · [SVG 에셋](docs/v2/design/README.md) · [오프라인 시안](docs/v2/design/preview.html)
+## OpenDot V3 · 개인 업무 에이전트 설계
 
-기존 시안과 문서는 아래에 보존합니다. 최신 요구사항과 충돌할 때는 docs/v2 기준을 적용합니다. 실제 환경 검증은 미수행이며 Phase 00부터 시작합니다.
+이 저장소는 **설계 및 사내 개발용 프롬프트**를 제공합니다. V2 Phase 00~10은 기반 명세이고, V3 Phase 11~20은 확장 계획입니다. 사내 구현·연동·배포의 실제 상태는 선행 감사에서 확인합니다.
+
+| 기능 | 사용자가 확인하는 결과 |
+| --- | --- |
+| Remember | 과거 업무와 판단의 출처를 기억에서 다시 엽니다. |
+| Monitor | 세션별 현재 작업, 마지막 활동과 승인 대기를 봅니다. |
+| Notify | 최종 답변 도착을 알림으로 확인하고 해당 세션으로 돌아갑니다. |
+| Discover | 반복 업무와 다른 프로젝트의 해결 사례에서 추천 근거를 확인합니다. |
+| Act | 계획과 변경 범위를 승인하고 실행 결과를 검토합니다. |
+| Evolve | 성공한 업무 절차로 Agent와 Skill 초안을 만들고 검토 후 등록합니다. |
+
+```mermaid
+flowchart TD
+  UI["Workspace · Companion · Tray"] <-->|공유 상태와 요청| O["Orchestrator"]
+  O --> Obs["Observer · 세션 관측"]
+  Obs --> M["Memory · 출처와 기억"]
+  M --> DB[("사용자별 SQLite · 설정 · 감사 기록")]
+  O --> D["Dream · 유휴 분석"]
+  DB --> D
+  D --> Disc["Discovery · 근거 기반 추천"]
+  Disc --> F["Factory · Agent와 Skill 초안"]
+  F --> O
+  Disc --> O
+  O --> S["Safety · 동의와 실행 범위 확인"]
+  S -->|승인된 작업| E["Executor"]
+  E --> A["Adapter"]
+  Obs <-->|허용된 조회와 이벤트| A
+  A <--> OC["OpenCode engine · Session · LLM · Tool · Agent · Skill"]
+  E --> R["Reviewer · 결과 검증"]
+  R --> O
+  G["사내 Git · 승인된 릴리스"] --> U["Updater · 서명 검증과 복구"]
+  U -->|버전과 상태| O
+```
+
+Workspace는 계획과 근거를 펼쳐 보고, Companion은 캐릭터와 말풍선으로 변화를 알리며, Tray는 최근 상태와 방해 금지·유휴 분석을 제어합니다. 세 화면은 같은 Core 상태를 구독합니다. 공개 GitHub에는 범용 문서와 합성 예시만 두고, 사내 구현과 서명된 배포물은 승인된 사내 Git에서 관리합니다.
+
+**사용 순서**　사내 구현 저장소에서 [MASTER](docs/v3/prompts/MASTER.md) → [V2 구현 감사](docs/v3/prompts/00-audit.md) → [Phase 11~20 개별 프롬프트](docs/v3/ROADMAP.md) 순으로 진행하세요. 각 파일의 코드 블록 하나를 복사합니다. 새 세션에서는 [RESUME](docs/v3/prompts/RESUME.md)으로 마지막 검증 지점을 확인하세요.
+
+[아키텍처와 권한 경계](docs/v3/ARCHITECTURE.md) · [V2 디자인 키트](docs/v2/design/README.md) · [V2 기반 명세](docs/v2/README.md)
+
+## V2 기반 개발과 기존 시안
+
+[V2 마스터 프롬프트](docs/v2/prompts/MASTER.md) · [V2 Phase별 프롬프트](docs/v2/PROMPTS.md) · [UI/UX](docs/v2/UI_UX.md) · [SVG 에셋](docs/v2/design/README.md) · [오프라인 시안](docs/v2/design/preview.html)
+
+신규 설치 환경의 기반 개발은 V2 Phase 00에서 시작합니다. 아래는 초기 프로토타입의 안내와 시연 자료입니다.
 
 ---
 
