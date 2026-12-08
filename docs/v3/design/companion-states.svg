@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="252" viewBox="0 0 960 252" role="img" aria-labelledby="title desc">
+<title id="title">보라행성 Companion의 네 가지 상태</title>
+<desc id="desc">보라색 본체를 둘러싼 고리가 대기 중에는 연보라, 응답 작성 중에는 하늘색, 작업 중에는 호박색, 완료되면 초록색으로 바뀝니다.</desc>
+<defs><radialGradient id="orb" cx=".3" cy=".22" r=".85"><stop stop-color="#f9f5ff"/><stop offset=".42" stop-color="#a78bfa"/><stop offset="1" stop-color="#5141a1"/></radialGradient></defs>
+<rect width="960" height="252" rx="16" fill="#1c192a"/>
+<path d="M240 26v200m240-200v200m240-200v200" stroke="#423953"/>
+<g font-family="Segoe UI,Malgun Gothic,sans-serif" text-anchor="middle">
+<g transform="translate(0 0)">
+<ellipse cx="120" cy="158" rx="43" ry="6" fill="#5141A1" opacity=".15"/>
+<ellipse cx="120" cy="96" rx="87" ry="25" transform="rotate(-28 120 96)" fill="none" stroke="#b8a0fe" stroke-width="6" opacity=".66"/>
+<circle cx="120" cy="96" r="57" fill="url(#orb)"/>
+<ellipse cx="100" cy="65" rx="18" ry="10" transform="rotate(-30 100 65)" fill="#fff" opacity=".23"/>
+<path d="M33 96 A87 25 0 0 0 207 96" transform="rotate(-28 120 96)" fill="none" stroke="#b8a0fe" stroke-width="6" stroke-linecap="round"/>
+<g fill="#332653">
+<ellipse cx="99" cy="94" rx="5" ry="7"/>
+<ellipse cx="141" cy="94" rx="5" ry="7"/>
+</g>
+<path d="M110 111 Q120 120 130 111" stroke="#332653" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="86" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<ellipse cx="154" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<g fill="#b8a0fe" color="#b8a0fe">
+</g>
+<circle cx="51" cy="55" r="2.5" fill="#A78BFA"/>
+<circle cx="201" cy="131" r="2.5" fill="#A78BFA"/>
+<text x="120" y="191" fill="#b8a0fe" font-size="19">Idle</text>
+<text x="120" y="226" fill="#f5f3ff" font-size="25" font-weight="700">대기 중</text>
+</g>
+<g transform="translate(240 0)">
+<ellipse cx="120" cy="158" rx="43" ry="6" fill="#394F99" opacity=".15"/>
+<ellipse cx="120" cy="96" rx="87" ry="25" transform="rotate(-28 120 96)" fill="none" stroke="#58c9ff" stroke-width="6" opacity=".66"/>
+<circle cx="120" cy="96" r="57" fill="url(#orb)"/>
+<ellipse cx="100" cy="65" rx="18" ry="10" transform="rotate(-30 100 65)" fill="#fff" opacity=".23"/>
+<path d="M33 96 A87 25 0 0 0 207 96" transform="rotate(-28 120 96)" fill="none" stroke="#58c9ff" stroke-width="6" stroke-linecap="round"/>
+<g fill="#332653">
+<ellipse cx="102" cy="88" rx="5" ry="7"/>
+<ellipse cx="144" cy="88" rx="5" ry="7"/>
+</g>
+<path d="M114 114h12" stroke="#332653" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="86" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<ellipse cx="154" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<g fill="#58c9ff" color="#58c9ff">
+<circle cx="182" cy="48" r="3"/>
+<circle cx="193" cy="39" r="3"/>
+<circle cx="204" cy="48" r="3"/>
+</g>
+<circle cx="51" cy="55" r="2.5" fill="#93B5FA"/>
+<circle cx="201" cy="131" r="2.5" fill="#93B5FA"/>
+<text x="120" y="191" fill="#58c9ff" font-size="19">Thinking</text>
+<text x="120" y="226" fill="#f5f3ff" font-size="25" font-weight="700">응답 작성 중</text>
+</g>
+<g transform="translate(480 0)">
+<ellipse cx="120" cy="158" rx="43" ry="6" fill="#494D9D" opacity=".15"/>
+<ellipse cx="120" cy="96" rx="87" ry="25" transform="rotate(-28 120 96)" fill="none" stroke="#ffb746" stroke-width="6" opacity=".66"/>
+<circle cx="120" cy="96" r="57" fill="url(#orb)"/>
+<ellipse cx="100" cy="65" rx="18" ry="10" transform="rotate(-30 100 65)" fill="#fff" opacity=".23"/>
+<path d="M33 96 A87 25 0 0 0 207 96" transform="rotate(-28 120 96)" fill="none" stroke="#ffb746" stroke-width="6" stroke-linecap="round"/>
+<g fill="#332653">
+<ellipse cx="99" cy="94" rx="5" ry="6"/>
+<ellipse cx="141" cy="94" rx="5" ry="6"/>
+</g>
+<path d="M111 113h18" stroke="#332653" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="86" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<ellipse cx="154" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<g fill="#ffb746" color="#ffb746">
+<path d="M187 40a10 10 0 1 1-7 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</g>
+<circle cx="51" cy="55" r="2.5" fill="#9B9EFA"/>
+<circle cx="201" cy="131" r="2.5" fill="#9B9EFA"/>
+<text x="120" y="191" fill="#ffb746" font-size="19">Working</text>
+<text x="120" y="226" fill="#f5f3ff" font-size="25" font-weight="700">작업 중</text>
+</g>
+<g transform="translate(720 0)">
+<ellipse cx="120" cy="158" rx="43" ry="6" fill="#367F75" opacity=".15"/>
+<ellipse cx="120" cy="96" rx="87" ry="25" transform="rotate(-28 120 96)" fill="none" stroke="#57dfa5" stroke-width="6" opacity=".66"/>
+<circle cx="120" cy="96" r="57" fill="url(#orb)"/>
+<ellipse cx="100" cy="65" rx="18" ry="10" transform="rotate(-30 100 65)" fill="#fff" opacity=".23"/>
+<path d="M33 96 A87 25 0 0 0 207 96" transform="rotate(-28 120 96)" fill="none" stroke="#57dfa5" stroke-width="6" stroke-linecap="round"/>
+<g fill="#332653">
+<path d="M92 96q7-9 14 0m28 0q7-9 14 0" fill="none" stroke="#23443D" stroke-width="3" stroke-linecap="round"/>
+</g>
+<path d="M109 110Q120 125 131 110" stroke="#332653" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="86" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<ellipse cx="154" cy="111" rx="8" ry="4" fill="#F5B7D8" opacity=".7"/>
+<g fill="#57dfa5" color="#57dfa5">
+<path d="m181 47 7 7 14-15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<circle cx="51" cy="55" r="2.5" fill="#8DDCC2"/>
+<circle cx="201" cy="131" r="2.5" fill="#8DDCC2"/>
+<text x="120" y="191" fill="#57dfa5" font-size="19">Completed</text>
+<text x="120" y="226" fill="#f5f3ff" font-size="25" font-weight="700">완료</text>
+</g>
+</g>
+</svg>
