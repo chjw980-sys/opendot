@@ -44,6 +44,12 @@ Workspace는 계획과 근거를 펼쳐 보고, Companion은 캐릭터와 말풍
 
 [아키텍처와 권한 경계](docs/v3/ARCHITECTURE.md) · [V2 디자인 키트](docs/v2/design/README.md) · [V2 기반 명세](docs/v2/README.md)
 
+### 사내 LLM과 OpenCode 연결
+
+기본 경로는 **OpenDot → OpenCode → 사내 LLM**입니다. 먼저 사내 OpenCode에서 승인된 모델을 선택해 합성 질문으로 응답을 확인합니다. 이 경로가 이미 동작하면 OpenDot에 모델 키를 다시 입력할 필요가 없습니다. 다음으로 OpenDot의 Core가 같은 사용자의 허용된 시험 세션을 조회하고 최종 응답을 감지할 수 있는지 따로 확인합니다. 이 두 번째 연결이 보라행성 완료 알림에 필요합니다.
+
+사내 LLM API만 제공되는 환경에서는 직접 호출로 요약 기능을 시험할 수 있습니다. 외부 OpenCode 세션 관제는 별도의 세션 인터페이스가 필요합니다. [연동 가이드 · 설정 예시, 시험 순서, 오류별 조치](docs/v3/INTEGRATION.md)
+
 ### 보라행성 Companion
 
 다른 앱 위에 떠 있는 보라행성으로 업무 상태를 확인하는 Phase 12 UI 설계입니다. 행성 본체는 보라색을 유지하고 고리·아이콘·문구가 함께 바뀝니다.
