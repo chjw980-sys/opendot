@@ -4,7 +4,7 @@
 
 ## OpenDot V3 · 개인 업무 에이전트 설계
 
-**여러 터미널로 개발하기**　사내에서 워크트리를 쓸 수 있는지 모르면 [T0 사전 점검](docs/v3/prompts/PARALLEL-CHECK.md)부터 실행하세요. 로컬 복제가 허용되면 폴더별로 구현하고, 폴더가 하나면 구현과 읽기 검토를 나눕니다. [차수별 작업 순서와 통합 방법](docs/v3/PARALLEL.md)
+**Phase 10을 마쳤다면** 사내 OpenDot 폴더에서 터미널 하나를 열고 [1/13 · 선행 감사](docs/v3/prompts/00-audit.md)의 코드 블록부터 붙여넣으세요. [13단계 순서와 확인 기준](docs/v3/ROADMAP.md)
 
 이 저장소는 **설계 및 사내 개발용 프롬프트**를 제공합니다. V2 Phase 00~10은 기반 명세이고, V3 Phase 11~20은 확장 계획입니다. 사내 구현·연동·배포의 실제 상태는 선행 감사에서 확인합니다.
 
@@ -42,7 +42,7 @@ flowchart TD
 
 Workspace는 계획과 근거를 펼쳐 보고, Companion은 캐릭터와 말풍선으로 변화를 알리며, Tray는 최근 상태와 방해 금지·유휴 분석을 제어합니다. 세 화면은 같은 Core 상태를 구독합니다. 공개 GitHub에는 범용 문서와 합성 예시만 두고, 사내 구현과 서명된 배포물은 승인된 사내 Git에서 관리합니다.
 
-**사용 순서**　사내 구현 저장소에서 [MASTER](docs/v3/prompts/MASTER.md) → [V2 구현 감사](docs/v3/prompts/00-audit.md) → [Phase 11~20 개별 프롬프트](docs/v3/ROADMAP.md) 순으로 진행하세요. 각 파일의 코드 블록 하나를 복사합니다. 새 세션에서는 [RESUME](docs/v3/prompts/RESUME.md)으로 마지막 검증 지점을 확인하세요.
+**진행 방법**　감사 → 11 → 12 → 12A → 12B → 13 → 14 → 15 → 16 → 17 → 18 → 19 → 20 순서로 한 번에 한 파일씩 진행하세요. [시작 위치가 불분명할 때](docs/v3/prompts/MASTER.md) · [중단한 작업 이어가기](docs/v3/prompts/RESUME.md)
 
 [아키텍처와 권한 경계](docs/v3/ARCHITECTURE.md) · [V2 디자인 키트](docs/v2/design/README.md) · [V2 기반 명세](docs/v2/README.md)
 
