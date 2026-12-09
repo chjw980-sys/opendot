@@ -4,6 +4,7 @@
 
 ```text
 OpenDot V3 개발 세션 시작
+여러 터미널로 진행하라는 요청이면 T0에서 docs/v3/prompts/PARALLEL-CHECK.md의 읽기 점검과 배정부터 수행하고 이 블록의 단독 구현 절차는 건너뛴다. 이미 T1~T3 배정문이 있으면 docs/v3/prompts/PARALLEL-WORKER.md로 이동한다.
 사내 구현 저장소에서 AGENTS.md, README.md, docs/v2/ROADMAP.md, docs/v3/ARCHITECTURE.md와 docs/v3/ROADMAP.md를 읽어라. 목표는 Remember·Monitor·Notify·Discover·Act·Evolve를 기존 Windows Workspace·Companion·Tray에 통합하는 것이다. V2의 실행 환경·권한 경계·디자인 자산을 기준으로 삼아라.
 
 한 번에 적용할 문서는 요청된 Phase 하나다. 처음에는 git status, 현재 HEAD, 실행 안내와 사내 상태 기록을 대조한다. 예시 명령·모듈명이 실제 설치본에 없으면 그 사실을 적고 존재하는 진입점을 찾는다.

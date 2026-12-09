@@ -1,5 +1,7 @@
 # V3 실행 순서
 
+여러 터미널에서는 [차수별 배정표](PARALLEL.md)를 기준으로 [T0 사전 점검](prompts/PARALLEL-CHECK.md) → [작업자별 실행](prompts/PARALLEL-WORKER.md) → [T0 통합](prompts/PARALLEL-INTEGRATE.md) 순서로 진행한다. 아래 표는 각 기능의 개별 프롬프트다.
+
 사내 구현 체크아웃에서 [MASTER](prompts/MASTER.md)로 시작한다. 먼저 [선행 감사](prompts/00-audit.md)에서 V2 00~10을 점검한다. 이미 유효한 감사가 있다면 그 결과를 재사용한다. 아래 표에서 한 단계씩 열어 코드 블록 전체를 붙여넣는다.
 
 | Phase | 독립 복사용 프롬프트 | 완료를 판정할 핵심 관측 |
