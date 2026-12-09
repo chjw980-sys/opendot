@@ -7,6 +7,7 @@
 | 11 | [사내 Git 원격 업데이트](prompts/11-remote-update.md) | 시험 업데이트 전후 기억·설정 보존과 복구 |
 | 12 | [실시간 프로젝트 관제와 완료 알림](prompts/12-live-monitoring.md) | 3개 동시 세션의 최종 답변별 알림 1건 |
 | 12A | [보라행성 Companion UI](prompts/12a-companion.md) | A 작업 고리·B 답변 알림·C 승인 배지 공존, 키보드로 상세 열기와 복귀 |
+| 12B | [미니 패널·오늘의 업무 노트·프로젝트 작업대](prompts/12b-workspace-ui.md) | B 알림에서 해당 답변·파일로 이동, C 승인 상태가 세 화면에서 일치 |
 | 13 | [반복 업무 발견과 자동화 추천](prompts/13-task-discovery.md) | 중복을 제거한 반복 횟수와 접근 가능한 출처 |
 | 14 | [Agent 및 Skill 생성·등록](prompts/14-agent-factory.md) | 승인한 Agent와 Skill 등록 및 실제 호출 |
 | 15 | [출퇴근 브리핑과 미완료 업무](prompts/15-daily-briefing.md) | 여러 날짜의 미완료 이월과 세션 이어가기 |

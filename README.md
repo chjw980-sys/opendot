@@ -79,6 +79,14 @@ OpenDot은 사용자가 요청한 업무를 대화로 접수하고, 목표·진�
 
 ## 디자인 미리보기
 
+### V3 · 미니 패널에서 프로젝트 작업대로
+
+| 보라행성 미니 패널 | 오늘의 업무 노트 | 프로젝트 작업대 |
+| --- | --- | --- |
+| [![보라행성 옆에 열린 승인·답변·작업 목록](docs/v3/design/companion-panel.jpg)](docs/v3/design/companion-panel.jpg) | [![검토할 일부터 보여주는 날짜별 업무 목록](docs/v3/design/today-note.jpg)](docs/v3/design/today-note.jpg) | [![선택한 프로젝트의 답변과 결과 파일](docs/v3/design/project-workbench.jpg)](docs/v3/design/project-workbench.jpg) |
+
+합성 업무로 그린 세 화면의 시안입니다. 보라행성을 눌러 **B의 새 답변**을 선택하면 프로젝트 작업대에서 그 답변과 결과 파일이 열립니다. **오늘의 업무 노트**에서는 확인할 승인 요청부터 볼 수 있습니다. 각 이미지를 클릭하면 크게 열립니다. [사내 복사용 UI 구현 프롬프트](docs/v3/prompts/12b-workspace-ui.md)
+
 ### V3 · 보라행성 상태 변화
 
 ![대기 중에는 연보라 고리, 응답 작성 중에는 하늘색 고리와 점 세 개, 도구 작업 중에는 호박색 고리와 회전 표시, 최종 답변 완료 시 초록색 고리와 체크가 나타나는 보라행성](docs/v3/design/companion-states.svg)
