@@ -1,8 +1,9 @@
-# OpenDot V3 개발 세션 시작
+# [터미널 0 (T0) · 개발 시작] OpenDot V3 개발 세션 시작
 
 아래 블록 전체를 사내 Codemate with OpenCode에 붙여넣으세요.
 
 ```text
+[터미널 0 (T0) · 개발 시작]
 OpenDot V3 개발 세션 시작
 여러 터미널로 진행하라는 요청이면 T0에서 docs/v3/prompts/PARALLEL-CHECK.md의 읽기 점검과 배정부터 수행하고 이 블록의 단독 구현 절차는 건너뛴다. 이미 T1~T3 배정문이 있으면 docs/v3/prompts/PARALLEL-WORKER.md로 이동한다.
 사내 구현 폴더에서 AGENTS.md, README.md, docs/v2/ROADMAP.md, docs/v3/ARCHITECTURE.md와 docs/v3/ROADMAP.md를 읽어라. 목표는 Remember·Monitor·Notify·Discover·Act·Evolve를 기존 Windows Workspace·Companion·Tray에 통합하는 것이다. V2의 실행 환경·권한 경계·디자인 자산을 기준으로 삼아라.

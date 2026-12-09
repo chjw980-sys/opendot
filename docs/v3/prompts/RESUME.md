@@ -1,8 +1,9 @@
-# OpenDot V3 중단 작업 재개
+# [중단한 작업의 원래 터미널 (T0~T3) · 담당이 불분명하면 T0에서 확인] OpenDot V3 중단 작업 재개
 
 아래 블록 전체를 사내 Codemate with OpenCode에 붙여넣으세요.
 
 ```text
+[중단한 작업의 원래 터미널 (T0~T3) · 담당이 불분명하면 T0에서 확인]
 OpenDot V3 중단 작업 재개
 병렬 세션이면 먼저 배정문과 docs/v3/prompts/PARALLEL-WORKER.md를 확인하고 해당 Phase별 보고서를 현재 상태로 사용한다. 이전 기록 이후 파일이 달라졌으면 T0와 마지막 작업 결과를 대조한다. 공유 폴더에서는 쓰기 담당을 다시 확인한다. 읽기 담당은 채팅으로만 보고한다. 공통 상태 문서·감사 갱신은 T0가 담당한다.
 사내 OpenDot 구현 폴더에서 AGENTS.md, docs/v3/ROADMAP.md, docs/v3/IMPLEMENTATION_AUDIT.md, docs/v3/DEVELOPMENT_STATE.md와 마지막 단계의 프롬프트를 읽어라. 사내 정보는 외부로 보내지 마라.
