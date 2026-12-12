@@ -1,0 +1,77 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OpenDot" Width="780" Height="690" MinWidth="530" MinHeight="485" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Text}" FontSize="14" TextOptions.TextFormattingMode="Ideal" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
+ <DockPanel Background="{DynamicResource Canvas}">
+  <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="26,12,26,8">
+   <StackPanel>
+    <DockPanel Margin="0,0,0,12">
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Left"><Image Name="Mark" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="opendot." FontFamily="Segoe UI" Margin="8,0,0,0" FontSize="24" FontWeight="Bold"/></StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+      <CheckBox Name="Quiet" Content="방해 금지" Foreground="{DynamicResource Muted}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+      <Button Name="HistoryTools" Content="업무 기록" Padding="8,4" Background="Transparent"/>
+      <Button Name="ApiSettings" Content="설정" Padding="9,4" Background="Transparent" ToolTip="모델 API 설정"/>
+      <Button Name="ShowOrb" Content="알림" Padding="9,4" Background="Transparent"/>
+      <Button Name="Quit" FontFamily="Segoe MDL2 Assets" Content="&#xE7E8;" AutomationProperties.Name="앱 종료" ToolTip="앱 종료" Padding="9,4" Background="Transparent"/>
+     </StackPanel>
+    </DockPanel>
+    <UniformGrid Columns="4" Rows="1">
+     <Button Name="TodayButton" Content="홈" Padding="8,6" Margin="0,0,3,0"/>
+     <Button Name="ChatButton" Content="대화" Padding="8,6" Margin="3,0"/>
+     <Button Name="ProjectButton" Content="프로젝트" Padding="8,6" Margin="3,0"/>
+     <Button Name="NewButton" Content="목록 비교" Padding="8,6" Margin="3,0,0,0"/>
+    </UniformGrid>
+   </StackPanel>
+  </Border>
+  <Border Name="Composer" DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="17" Margin="26,5,26,17" Padding="12,8" Background="{DynamicResource Surface}">
+    <StackPanel>
+      <DockPanel>
+        <Button Name="SendChat" DockPanel.Dock="Right" Content="↑" FontSize="19" Padding="10,2" Margin="8,0,0,0" VerticalAlignment="Bottom" AutomationProperties.Name="메시지 보내기" ToolTip="보내기 · Enter"/>
+        <Grid>
+          <TextBox Name="ChatInput" Background="Transparent" BorderThickness="0" Padding="4,6" MinHeight="34" MaxHeight="92" MaxLength="24000" AutomationProperties.Name="OpenDot에게 메시지" VerticalScrollBarVisibility="Auto">
+            <TextBox.Template><ControlTemplate TargetType="TextBox"><ScrollViewer Name="PART_ContentHost" Margin="4,6"/></ControlTemplate></TextBox.Template>
+          </TextBox>
+          <TextBlock Text="OpenDot에게 메시지" Foreground="{DynamicResource Muted}" IsHitTestVisible="False" VerticalAlignment="Top" Margin="4,7">
+            <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding Text, ElementName=ChatInput}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+          </TextBlock>
+        </Grid>
+      </DockPanel>
+      <DockPanel>
+        <Button Name="CancelChat" Content="요청 중단" DockPanel.Dock="Right" Padding="6,3"/>
+        <Button Name="EngineTerminal" DockPanel.Dock="Right" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="12" Padding="6,3" ToolTip="선택한 폴더에서 OpenCode 터미널 열기"/>
+        <Button Name="ChatFolder" HorizontalAlignment="Left" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="12" Padding="4,3" ToolTip="OpenCode가 사용할 작업 폴더 선택"/>
+      </DockPanel>
+    </StackPanel>
+  </Border>
+  <ScrollViewer Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid Margin="26,14,26,20"><StackPanel MaxWidth="780">
+    <Border Name="HomeHero" Margin="0,0,0,16">
+     <StackPanel>
+      <Image Name="HomePlanet" Width="240" Height="169" RenderOptions.BitmapScalingMode="HighQuality"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,2,0,0"><Ellipse Name="StateDot" Width="6" Height="6" Margin="0,0,7,0"/><TextBlock Name="StateText" FontSize="12" Foreground="{DynamicResource Body}"/></StackPanel>
+      <TextBlock Name="Greeting" HorizontalAlignment="Center" FontSize="30" FontWeight="SemiBold" Margin="0,6,0,19"/>
+      <Border Name="FocusCard" Background="{DynamicResource Surface}" CornerRadius="11" Padding="17,12">
+       <DockPanel LastChildFill="True">
+        <Button Name="HeroAction" DockPanel.Dock="Right" VerticalAlignment="Center" Background="{DynamicResource Control}" Margin="12,0,0,0" Padding="13,7"/>
+        <StackPanel VerticalAlignment="Center"><TextBlock Name="FocusTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap"/><TextBlock Name="FocusDescription" Foreground="{DynamicResource Muted}" FontSize="15" LineHeight="23" Margin="0,4,0,0" TextWrapping="Wrap"/></StackPanel>
+       </DockPanel>
+      </Border>
+     </StackPanel>
+    </Border>
+    <TextBlock Name="Heading" FontSize="20" FontWeight="SemiBold" Margin="0,4,0,9" TextWrapping="Wrap"/>
+    <StackPanel Name="ContentArea"/>
+        <StackPanel Name="Editor" Visibility="Collapsed">
+          <TextBlock Text="한 줄에 한 항목씩 적어 주세요. 빈 줄과 중복은 자동으로 정리해요." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" Margin="0,0,0,16"/>
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel><Label Target="{Binding ElementName=Before}" Content="이전 목록"/><TextBox Name="Before" Height="190"/></StackPanel>
+            <StackPanel Grid.Column="2"><Label Target="{Binding ElementName=After}" Content="현재 목록"/><TextBox Name="After" Height="190"/></StackPanel>
+          </Grid>
+          <Button Name="Compare" Content="변경 항목 비교" Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" HorizontalAlignment="Left" Margin="0,16,0,0"/>
+        </StackPanel>
+    <DockPanel Margin="0,13,0,0">
+     <Button Name="DemoButton" DockPanel.Dock="Right" Content="시연 보기" Background="Transparent" Foreground="{DynamicResource Accent}" Padding="8,3" ToolTip="합성 프로젝트 3개로 시작"/>
+     <TextBlock Name="Status" Foreground="{DynamicResource Muted}" FontSize="12" VerticalAlignment="Center" TextWrapping="Wrap"/>
+    </DockPanel>
+   </StackPanel></Grid>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
+
+

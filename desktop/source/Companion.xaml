@@ -1,0 +1,15 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OpenDot 보라행성" Width="178" Height="140" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize" TextOptions.TextFormattingMode="Ideal" UseLayoutRounding="True">
+  <Grid>
+    <Button Name="Planet" Margin="21,25,21,16" Cursor="Hand" AutomationProperties.Name="보라행성 알림 패널" ToolTip="클릭하면 알림을 열고, 끌면 위치를 옮겨요.">
+      <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent"><ContentPresenter/></Border></ControlTemplate></Button.Template>
+      <Image Name="OrbArt" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+    </Button>
+    <Border Name="Bubble" VerticalAlignment="Top" HorizontalAlignment="Center" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="13,13,13,3" Visibility="Collapsed">
+      <Button Name="BubbleOpen" AutomationProperties.Name="알림 자세히 보기" Cursor="Hand" Padding="11,5">
+        <Button.Template><ControlTemplate TargetType="Button"><Border Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border></ControlTemplate></Button.Template>
+        <TextBlock Name="News" FontSize="14" Foreground="{DynamicResource Text}" FontWeight="SemiBold"/>
+      </Button>
+    </Border>
+    <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Background="{DynamicResource Surface}" CornerRadius="12" Padding="9,4"><DockPanel><Ellipse Name="BadgeDot" Width="6" Height="6" Margin="0,0,5,0" VerticalAlignment="Center"/><TextBlock Name="Badge" Foreground="{DynamicResource Text}" FontSize="12" FontWeight="Medium"/></DockPanel></Border>
+  </Grid>
+</Window>
