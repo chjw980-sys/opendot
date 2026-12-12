@@ -2,6 +2,12 @@
 
 ![OpenDot](docs/v2/design/assets/brand/wordmark-light.svg)
 
+## Windows용 OpenDot 화이트
+
+[Windows x64 실행본 다운로드](https://github.com/chjw980-sys/opendot/releases/download/white-2026.12.12/OpenDot-White-win-x64.zip) · [릴리스 정보](https://github.com/chjw980-sys/opendot/releases/tag/white-2026.12.12)
+
+ZIP 전체를 풀고 **OpenDot.exe**를 실행하세요. OpenCode 엔진과 한글 서체가 함께 들어 있습니다. 목록 비교는 바로 사용할 수 있습니다. 모델과 대화하려면 홈 오른쪽 위 **설정**에서 OpenAI 호환 API 주소·키·모델명을 확인하고 **연결 테스트 후 저장**을 누르세요.
+
 ## OpenDot V3 · 개인 업무 에이전트 설계
 
 **Phase 10을 마쳤다면** 사내 OpenDot 폴더에서 터미널 하나를 열고 [1/13 · 선행 감사](docs/v3/prompts/00-audit.md)의 코드 블록부터 붙여넣으세요. [13단계 순서와 확인 기준](docs/v3/ROADMAP.md)
