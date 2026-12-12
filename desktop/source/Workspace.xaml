@@ -6,6 +6,7 @@
      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left"><Image Name="Mark" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="opendot." FontFamily="Segoe UI" Margin="8,0,0,0" FontSize="24" FontWeight="Bold"/></StackPanel>
      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
       <CheckBox Name="Quiet" Content="방해 금지" Foreground="{DynamicResource Muted}" Margin="0,0,14,0" VerticalAlignment="Center"/>
+      <Button Name="MoreTools" Content="도구" Padding="8,4" Background="Transparent"/>
       <Button Name="HistoryTools" Content="업무 기록" Padding="8,4" Background="Transparent"/>
       <Button Name="ApiSettings" Content="설정" Padding="9,4" Background="Transparent" ToolTip="모델 API 설정"/>
       <Button Name="ShowOrb" Content="알림" Padding="9,4" Background="Transparent"/>
@@ -73,5 +74,6 @@
   </ScrollViewer>
  </DockPanel>
 </Window>
+
 
 

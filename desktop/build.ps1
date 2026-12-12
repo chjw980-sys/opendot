@@ -12,8 +12,9 @@ try {
         }
     } finally { $writer.Dispose() }
     $artwork = Get-ChildItem art/*.png | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
-    & "$framework\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:art/opendot.ico /optimize+ "/out:$PSScriptRoot\OpenDot.exe" @references @artwork "/resource:$fontBundle,OpenDot.g.resources" /resource:Theme.xaml,Theme.xaml /resource:Workspace.xaml,Workspace.xaml /resource:Companion.xaml,Companion.xaml Core.cs ApiProfile.cs Desktop.cs HistoryTools.cs CompanionPanel.cs OpenCode.cs Program.cs Smoke.cs
+    & "$framework\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:art/opendot.ico /optimize+ "/out:$PSScriptRoot\OpenDot.exe" @references @artwork "/resource:$fontBundle,OpenDot.g.resources" /resource:Theme.xaml,Theme.xaml /resource:Workspace.xaml,Workspace.xaml /resource:Companion.xaml,Companion.xaml *.cs
     if ($LASTEXITCODE -ne 0) { throw "Build failed: $LASTEXITCODE" }
 } finally { [IO.File]::Delete($fontBundle); Pop-Location }
+
 
 

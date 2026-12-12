@@ -7,6 +7,7 @@ const server=http.createServer((req,res)=>{
   if(!req.url.endsWith("/chat/completions")){res.writeHead(404);res.end();return;}
   if(req.headers.authorization!=="Bearer fixture"){res.writeHead(401);res.end();return}
   const body=JSON.parse(chunks);
+  if((body.tools||[]).some(tool=>["bash","edit","write","apply_patch","task"].includes(tool.function?.name))){res.writeHead(400);res.end("unreviewed tool enabled");return}
   if(body.model!=="local"){res.writeHead(404);res.end();return}
   if(JSON.stringify(body.messages).includes("LOCAL_FAILURE")){res.writeHead(400,{"content-type":"application/json"});res.end(JSON.stringify({error:{message:"Synthetic request failure"}}));return}
   if(body.messages.some(x=>x.role==="user" && JSON.stringify(x.content).includes("LOCAL_WAIT")))return;
@@ -27,5 +28,6 @@ server.listen(0,"127.0.0.1",()=>{
  const timer=setTimeout(()=>{child.kill();},90000);
  child.on("exit",code=>{clearTimeout(timer);server.close();console.log("test directory",root);process.exitCode=code??1});
 });
+
 
 

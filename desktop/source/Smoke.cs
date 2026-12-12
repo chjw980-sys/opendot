@@ -56,6 +56,22 @@ namespace OpenDot {
             string dir=Path.Combine(Path.GetFullPath(parent),"run-"+Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(dir);
             try {
+                                UpdateTests.Run(Path.Combine(dir,"update-lab"));
+                KnowledgeTests.Run();
+                MonitorTests.Run();
+                var guard=new GuardedEdit(Path.Combine(dir,"reviews"));
+                var note=Path.Combine(dir,"note.txt");File.WriteAllText(note,"v1");
+                var one=guard.Prepare(note,"first");var two=guard.Prepare(note,"second");
+                guard.Change(one.Id,false);
+                bool conflict=false;try{guard.Change(two.Id,false);}catch(IOException){conflict=true;}
+                Check(conflict && File.ReadAllText(note).EndsWith("first"),"competing write blocked");
+                File.AppendAllText(note," user");conflict=false;try{guard.Change(one.Id,true);}catch(IOException){conflict=true;}
+                Check(conflict && File.ReadAllText(note).EndsWith(" user"),"rollback preserves later edit");
+                var three=guard.Prepare(note,"third");var original=File.ReadAllText(note);
+                guard.Change(three.Id,false);guard.Change(three.Id,true);
+                Check(File.ReadAllText(note)==original,"reviewed change rolls back");
+                guard.Cancel(two.Id);bool cancelled=false;try{guard.Change(two.Id,false);}catch(IOException){cancelled=true;}
+                Check(cancelled,"cancelled approval cannot write");
                 var events=new SessionEvents();
                 events.ToolStarted("one");events.ToolStarted("two");events.ToolEnded("one");
                 Check(events.State=="working","overlapping tools");
@@ -158,4 +174,8 @@ namespace OpenDot {
         }
     }
 }
+
+
+
+
 

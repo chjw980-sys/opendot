@@ -57,6 +57,7 @@ namespace OpenDot {
             }
             using(var theme=Assembly.GetExecutingAssembly().GetManifestResourceStream("Theme.xaml"))
                 app.Resources.MergedDictionaries.Add((ResourceDictionary)XamlReader.Load(theme));
+            ApplySavedTheme();
             Workspace = WindowFrom("Workspace.xaml"); Orb = WindowFrom("Companion.xaml");
             var uiFont=new FontFamily(new Uri("pack://application:,,,/OpenDot;component/"),"./fonts/#Wanted Sans");
             Workspace.FontFamily=Orb.FontFamily=uiFont;
@@ -72,7 +73,7 @@ namespace OpenDot {
             Bind("DemoButton",Demo);
             Bind("ChatButton",OpenChat);
             Bind("ChatFolder",ChooseProject);
-            Bind("HistoryTools",ShowHistoryTools);
+            Bind("HistoryTools",ShowHistoryTools); Bind("MoreTools",OpenTools);
             Bind("CancelChat",delegate{if(request!=null){cancelledByUser=true;request.Cancel();}});
             Bind("EngineTerminal",OpenTerminal); Bind("ApiSettings",OpenSettings);
             Bind("SendChat",delegate{SendFrom(Find<TextBox>("ChatInput"),false);});
@@ -111,7 +112,7 @@ namespace OpenDot {
             planet.Click += delegate{if(!dragged) TogglePanel();dragged=false;};
             bubbleTimer.Interval=TimeSpan.FromSeconds(4);
             bubbleTimer.Tick+=delegate{HideBubble();};
-            PlaceOrb(); Refresh();
+            PlaceOrb(); Refresh(); InitializeKnowledge(); InitializeMonitor();
         }
         internal void Start(bool showTray) {
             if(showTray) {
@@ -124,6 +125,7 @@ namespace OpenDot {
                 tray.ContextMenuStrip=menu;tray.DoubleClick+=delegate{ShowPage("today");};tray.Visible=true;
             }
             Workspace.Show(); Orb.Show();
+            if(showTray)InstallCompanionShortcut();
         }
         internal T Find<T>(string name) where T:class {return (T)Workspace.FindName(name);}
         void Bind(string name,Action action){Find<Button>(name).Click+=delegate{action();};}
@@ -150,7 +152,7 @@ namespace OpenDot {
         }
         void HideBubble(){bubbleTimer.Stop();((Border)Orb.FindName("Bubble")).Visibility=Visibility.Collapsed;}
         void Notify(string message,Entry item){
-            if(Data.Quiet)return;
+            lastBubbleSession=null; if(Data.Quiet)return;
             bubbleItem=item;
             ((TextBlock)Orb.FindName("News")).Text=message;((Border)Orb.FindName("Bubble")).Visibility=Visibility.Visible;
             bubbleTimer.Stop();bubbleTimer.Start();
@@ -197,7 +199,7 @@ namespace OpenDot {
             try{
                 row.Body=await OpenCode.Send(engine,ChatDirectory,Data.EngineSession,prompt,
                     delegate(string id){Data.EngineSession=id;Data.Save(path);},
-                    delegate(bool working){string state=working?"working":"thinking";if(row.State!=state){row.State=state;Refresh();}},request.Token,ApiProfile.Load(ProfileFile));
+                    delegate(bool working){string state=working?"working":"thinking";if(row.State!=state){row.State=state;Refresh();}},request.Token,ApiProfile.Load(ProfileFile),delegate(string partial){row.Body=partial;Refresh();});
                 if(closing)return;
                 row.State="done";row.Unread=!ReadingChat(row);FlashCompletion();Notify("새 답변이 도착했어요",row);
             }catch(Exception ex){
@@ -373,11 +375,14 @@ namespace OpenDot {
             demoTimer.Start();
         }
         internal void Exit(){
-            closing=true;shutdown.Cancel();bubbleTimer.Stop();completionTimer.Stop();if(demoTimer!=null)demoTimer.Stop();
+            closing=true;StopMonitor();shutdown.Cancel();bubbleTimer.Stop();completionTimer.Stop();if(demoTimer!=null)demoTimer.Stop();
             if(tray!=null){tray.Visible=false;tray.Dispose();if(trayIcon!=null)trayIcon.Dispose();}
             Panel.Close();Orb.Close();Workspace.Close();app.Shutdown();
         }
     }
 }
+
+
+
 
 

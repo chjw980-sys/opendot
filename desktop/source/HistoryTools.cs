@@ -1,37 +1,150 @@
 using System;
+using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace OpenDot {
     internal sealed partial class Desktop {
+        KnowledgeStore knowledge;
+        string KnowledgePath {get{return Path.Combine(Path.GetDirectoryName(path),Path.GetFileNameWithoutExtension(path)+".knowledge.xml");}}
+        KnowledgeStore Knowledge {get{return knowledge??(knowledge=KnowledgeStore.Read(KnowledgePath));}}
+        void SaveKnowledge(){Knowledge.Save(KnowledgePath);}
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct LastInput {public uint Size, Time;}
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        static extern bool GetLastInputInfo(ref LastInput info);
+        void InitializeKnowledge(){
+            var clock=new DispatcherTimer{Interval=TimeSpan.FromMinutes(1)};
+            clock.Tick+=delegate{
+                try{
+                    if(!File.Exists(KnowledgePath) || closing || sending)return;
+                    var k=Knowledge;
+                    var info=new LastInput{Size=8};
+                    bool idle=GetLastInputInfo(ref info) && unchecked((uint)Environment.TickCount-info.Time)>=60000;
+                    int prior=k.DreamPosition, size=k.Memory.Count;
+                    int indexed=k.IdleBatch(Data.Items,sending,idle,8,DateTime.Now);
+                    bool changed=indexed>0 || size!=k.Memory.Count || prior!=k.DreamPosition;
+                    string due=Data.Quiet?null:k.BriefDue(DateTime.Now);
+                    if(changed || due!=null)SaveKnowledge();
+                    if(due!=null && tray!=null)tray.ShowBalloonTip(4500,"OpenDot",due+" 브리핑을 업무 기록에서 확인하세요.",System.Windows.Forms.ToolTipIcon.Info);
+                }catch(IOException){}catch(UnauthorizedAccessException){}catch(InvalidOperationException){}
+            };
+            clock.Start();app.Exit+=delegate{clock.Stop();};
+        }
+        static TextBox KnowledgeInput(string value,bool multi){
+            return new TextBox{Text=value??"",Padding=new Thickness(8),AcceptsReturn=multi,MaxLength=multi?24000:240,
+                MinHeight=multi?62:30,MaxHeight=180,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+        }
+        static void Field(StackPanel p,string caption,UIElement element){p.Children.Add(Label(caption,13,"Body"));p.Children.Add(element);}
+        static ComboBox Options(params string[] values){return new ComboBox{ItemsSource=values,SelectedIndex=0,Margin=new Thickness(0,2,0,6)};}
+        static Window KnowledgeDialog(Window owner,string title,StackPanel content){
+            return new Window{Owner=owner,Title=title,Width=600,Height=620,MaxHeight=SystemParameters.WorkArea.Height,
+                WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=owner.FontFamily,Background=Color("Canvas"),
+                Content=new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
+        }
+        void InspectSource(Window owner,Entry e){
+            var content=new StackPanel{Margin=new Thickness(18)};
+            content.Children.Add(Label(e.Title,20,"Text"));content.Children.Add(Label(e.Created.ToString("yyyy-MM-dd HH:mm")+" · "+State(e),13,"Muted"));
+            if(e.Prompt!=null)content.Children.Add(Label(e.Prompt,15,"Text"));
+            content.Children.Add(Label(e.Body,15,"Body"));
+            var dialog=KnowledgeDialog(owner,"원본 업무 기록",content);dialog.ShowDialog();
+        }
+        void EditMemory(Window owner,Entry source){
+            var k=Knowledge;var old=k.Memory.Find(x=>x.Id==source.Id);
+            var box=new StackPanel{Margin=new Thickness(18)};
+            var dialog=KnowledgeDialog(owner,"기억 범위 설정",box);
+            box.Children.Add(Label(source.Title,20,"Text"));
+            box.Children.Add(Label("이 기록을 내 PC의 추천·관계·브리핑에 사용합니다. 원본은 그대로 두고 기억에서 제외할 수 있어요.",14,"Body"));
+            var project=KnowledgeInput(old==null?"":old.Project,false);Field(box,"프로젝트 이름",project);
+            var condition=KnowledgeInput(old==null?"":old.Condition,false);Field(box,"적용 조건 · 다른 프로젝트와 대조할 원인이나 입력 조건",condition);
+            var kind=Options("업무","기술","오류","해결책","선호");if(old!=null)kind.SelectedItem=old.Kind;Field(box,"관계 유형",kind);
+            var note=KnowledgeInput(old==null?"":old.Note,false);Field(box,"기억할 내용 · 비밀값은 제외하세요",note);
+            var confirmed=new CheckBox{Content="관계와 적용 조건을 직접 확인했어요",IsChecked=old!=null&&old.Confirmed};box.Children.Add(confirmed);
+            box.Children.Add(ActionButton("이 출처의 기억 사용에 동의하고 저장",delegate{
+                if(String.IsNullOrWhiteSpace(project.Text)){project.Focus();return;}
+                k.Memory.RemoveAll(x=>x.Id==source.Id);
+                k.Memory.Add(new MemoryLink{Id=source.Id,Project=project.Text.Trim(),Condition=condition.Text.Trim(),Kind=kind.SelectedItem as string??"업무",Note=note.Text.Trim(),Confirmed=confirmed.IsChecked==true});
+                SaveKnowledge();dialog.Close();
+            }));
+            if(old!=null)box.Children.Add(ActionButton("동의 철회 및 파생 기억 삭제",delegate{k.Forget(source.Id);SaveKnowledge();dialog.Close();}));
+            dialog.ShowDialog();
+        }
+        void ComposeImproved(Window owner,Entry source){
+            var box=new StackPanel{Margin=new Thickness(18)};var dialog=KnowledgeDialog(owner,"프롬프트 검토",box);
+            string initial=source==null?Find<TextBox>("ChatInput").Text:(source.Prompt??source.Title);
+            var original=KnowledgeInput(initial,true);Field(box,"원문",original);
+            var draft=KnowledgeInput(KnowledgeStore.Improve(initial),true);Field(box,"제안 · 대괄호 항목을 수정하거나 삭제하세요",draft);
+            box.Children.Add(ActionButton("원문에서 개선안 다시 만들기",delegate{draft.Text=KnowledgeStore.Improve(original.Text);}));
+            box.Children.Add(Label("현재 대화 폴더 · "+ChatDirectory+"\n문안을 입력창에 넣은 뒤 보내기를 눌러야 전송됩니다.",14,"Body"));
+            Action<string> place=delegate(string value){
+                if(String.IsNullOrWhiteSpace(value))return;
+                var input=Find<TextBox>("ChatInput");
+                if(!String.IsNullOrWhiteSpace(input.Text)&& input.Text!=value && MessageBox.Show(dialog,"현재 대화 입력창의 초안을 교체할까요?","문안 적용",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+                dialog.Close();owner.Close();OpenChat();input.Text=value;
+            };
+            foreach(var memory in Knowledge.Memory.Where(m=>m.Confirmed && !String.IsNullOrWhiteSpace(m.Note) && Data.Items.Any(e=>!e.Demo && e.Id==m.Id))){
+                var m=memory;
+                box.Children.Add(ActionButton("확인된 기억 추가 · "+m.Project+" · "+m.Note,delegate{
+                    if(Knowledge.Memory.Contains(m))draft.AppendText("\n참고 · "+m.Note+" [원본 "+m.Id+"]");
+                }));
+            }
+            box.Children.Add(ActionButton("수정한 제안을 대화 입력창에 넣기",delegate{place(draft.Text);}));
+            box.Children.Add(ActionButton("원문 그대로 입력창에 넣기",delegate{place(original.Text);}));
+            box.Children.Add(ActionButton("취소",delegate{dialog.Close();}));dialog.ShowDialog();
+        }
         void ShowHistoryTools(){
-            var body=new DockPanel{Margin=new Thickness(20)};
-            var w=new Window{Owner=Workspace,Title="업무 기록",Width=520,Height=460,Background=Color("Canvas"),Content=body,FontFamily=Workspace.FontFamily,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+            try{ShowKnowledgeWindow();}catch(IOException){MessageBox.Show(Workspace,"기록 파일에 접근할 수 없습니다.","업무 기록");}
+            catch(UnauthorizedAccessException){MessageBox.Show(Workspace,"기록 파일 접근 권한을 확인하세요.","업무 기록");}
+            catch(InvalidOperationException){MessageBox.Show(Workspace,"기억 파일을 읽을 수 없습니다. 기존 파일을 확인하세요.","업무 기록");}
+        }
+        void ShowKnowledgeWindow(){
+            var k=Knowledge;var body=new DockPanel{Margin=new Thickness(18)};
+            var w=new Window{Owner=Workspace,Title="업무 기록",Width=720,Height=660,MaxHeight=SystemParameters.WorkArea.Height,Background=Color("Canvas"),Content=body,FontFamily=Workspace.FontFamily,WindowStartupLocation=WindowStartupLocation.CenterOwner};
             var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);body.Children.Add(top);
-            var records=Data.Items.Where(e=>!e.Demo).OrderByDescending(e=>e.Created).ToList();
-            var today=DateTime.Today;
-            var monthly=records.Where(e=>e.Created.Year==today.Year && e.Created.Month==today.Month).ToList();
-            top.Children.Add(Label("이번 달 업무",22,"Text"));
-            top.Children.Add(Label(String.Format("요청·비교 {0}건   완료 {1}건   검토 대기 {2}건",monthly.Count,monthly.Count(e=>e.State=="done"),monthly.Count(e=>e.State=="review")),14,"Body"));
-            var mode=new ComboBox{ItemsSource=new[]{"전체 기록","이전 날짜의 미결 검토","반복한 요청"},SelectedIndex=0};
-            top.Children.Add(mode);top.Children.Add(Label("제목·본문 검색",13,"Body"));
-            var query=new TextBox{AcceptsReturn=false,Padding=new Thickness(8)};top.Children.Add(query);
+            top.Children.Add(Label("업무 기록",22,"Text"));
+            var mode=Options("전체 기록","기억과 동의 관리","반복 업무 추천","Agent · Skill","출근 · 퇴근 브리핑","프로젝트 간 재사용","지식 관계","월간 생산성","프롬프트 개선");top.Children.Add(mode);
+            var query=KnowledgeInput("",false);Field(top,"현재 목록 검색",query);
             var list=new StackPanel();body.Children.Add(new ScrollViewer{Content=list,VerticalScrollBarVisibility=ScrollBarVisibility.Auto});
-            Action render=delegate{
-                list.Children.Clear();
-                var repeats=records.Where(e=>!String.IsNullOrWhiteSpace(e.Prompt)).GroupBy(e=>e.Prompt.Trim(),StringComparer.OrdinalIgnoreCase).ToDictionary(g=>g.Key,g=>g.Count(),StringComparer.OrdinalIgnoreCase);
-                foreach(var e in records){
-                    int count=0;if(e.Prompt!=null)repeats.TryGetValue(e.Prompt.Trim(),out count);
-                    if(mode.SelectedIndex==1 && (e.Created.Date>=today || e.State!="review"))continue;
-                    if(mode.SelectedIndex==2 && count<2)continue;
-                    if((e.Title+" "+e.Body+" "+e.Prompt).IndexOf(query.Text,StringComparison.OrdinalIgnoreCase)<0)continue;
-                    var row=e;
-                    list.Children.Add(ActionButton(e.Created.ToString("MM.dd")+"  "+e.Title+(mode.SelectedIndex==2?"  · "+count+"회":""),delegate{w.Close();Open(row);}));
+            Action render=null;
+            render=delegate{
+                list.Children.Clear();var now=DateTime.Now;
+                var records=Data.Items.Where(e=>!e.Demo).OrderByDescending(e=>e.Created).ToList();
+                var allowed=k.Allowed(records);
+                Func<string,bool> matches=s=>(s??"").IndexOf(query.Text,StringComparison.OrdinalIgnoreCase)>=0;
+                Action<Entry> source=e=>list.Children.Add(ActionButton("원본 보기 · "+e.Title,delegate{InspectSource(w,e);}));
+                switch(mode.SelectedIndex){
+                    case 0:
+                        foreach(var e in records.Where(e=>matches(e.Title+" "+e.Body+" "+e.Prompt)))source(e);break;
+                    case 1:
+                        var pause=new CheckBox{Content="유휴 기억 색인 일시 정지",IsChecked=k.PauseDream};list.Children.Add(pause);
+                        pause.Click+=delegate{k.PauseDream=pause.IsChecked==true;SaveKnowledge();};
+                        list.Children.Add(Label(k.Indexed==default(DateTime)?"아직 유휴 색인 전":("최근 유휴 색인 · "+k.Indexed.ToString("MM.dd HH:mm")),13,"Muted"));
+                        foreach(var e in records.Where(e=>matches(e.Title+" "+e.Prompt))){
+                            var row=e;bool on=k.Memory.Any(m=>m.Id==row.Id);
+                            list.Children.Add(ActionButton((on?"기억 사용 중":"사용 동의") +" · "+row.Title,delegate{EditMemory(w,row);render();}));
+                        }break;
+                    case 2: RenderDiscovery(w,list,k,allowed,now,matches,source,render);break;
+                    case 3: RenderPairs(w,list,k,allowed,matches,render);break;
+                    case 4: RenderBrief(w,list,k,allowed,now,matches,source,render);break;
+                    case 5: RenderReuse(list,k,allowed,matches,source);break;
+                    case 6:
+                        foreach(var group in allowed.Select(e=>new{Entry=e,Link=k.Memory.First(m=>m.Id==e.Id)}).GroupBy(x=>new{x.Link.Project,x.Link.Kind,x.Link.Note,x.Link.Confirmed})){
+                            string line=group.Key.Project+" → "+group.Key.Kind+" · "+group.Key.Note+(group.Key.Confirmed?" · 사용자 확인":" · 미확인");
+                            if(!matches(line))continue;
+                            list.Children.Add(Label(line,16,"Text"));foreach(var item in group)source(item.Entry);
+                        }break;
+                    case 7: RenderMetrics(w,list,k,allowed,now);break;
+                    case 8:
+                        list.Children.Add(ActionButton("새 문안 작성",delegate{ComposeImproved(w,null);}));
+                        foreach(var e in allowed.Where(e=>e.State=="done" && matches(e.Title))){var row=e;list.Children.Add(ActionButton("성공 기록에서 시작 · "+e.Title,delegate{ComposeImproved(w,row);}));}break;
                 }
-                if(list.Children.Count==0)list.Children.Add(Label("해당하는 기록이 없어요.",14,"Muted"));
+                if(list.Children.Count==0)list.Children.Add(Label(mode.SelectedIndex<2?"해당하는 기록이 없어요.":"표시할 근거가 없어요. ‘기억과 동의 관리’에서 사용할 기록을 선택하세요.",14,"Muted"));
             };
             mode.SelectionChanged+=delegate{render();};query.TextChanged+=delegate{render();};render();w.ShowDialog();
         }
     }
 }
+

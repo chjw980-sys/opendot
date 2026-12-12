@@ -85,7 +85,38 @@ try{
  $clock.Restart();while((Field sending) -and $clock.Elapsed.TotalSeconds -lt 12){Pump 80}
  if((Field sending) -or $data.Items[0].State -ne 'interrupted'){throw 'Cancellation failed'}
  Write-Output 'PASS in-flight request cancellation'
+ $external=@()
+ foreach($i in 1,2,3){
+   $data.EngineSession=$null;$data.ChatThread=$null
+   $ws.FindName('ChatInput').Text="Synthetic monitor $i"
+   [void]$ws.Dispatcher.BeginInvoke([action]{Click $ws.FindName('SendChat')});Pump 100
+   $clock.Restart();while((Field sending) -and $clock.Elapsed.TotalSeconds -lt 25){Pump 80}
+   if($data.Items[0].State -ne 'done'){throw 'Monitor fixture session failed'}
+   $external+=$data.EngineSession
+ }
+ $reader=$assembly.GetType('OpenDot.MonitorReader')
+ $static=[Reflection.BindingFlags]'Static,NonPublic'
+ function QueryMonitor($sql){
+   $task=$reader.GetMethod('Query',$static).Invoke($null,@($env:OPENDOT_OPENCODE_EXE,$sql,[Threading.CancellationToken]::None))
+   $task.GetAwaiter().GetResult()
+ }
+ $sql=$reader.GetMethod('Discover',$static).Invoke($null,@($env:OPENDOT_TEST_PROJECT))
+ $ids=@(QueryMonitor $sql | ForEach-Object {$_['session']})
+ foreach($id in $external){
+   if($id -notin $ids){throw 'Real session discovery failed'}
+   $grant=[Activator]::CreateInstance($assembly.GetType('OpenDot.MonitorSubscription'),$true)
+   $grant.Folder=$env:OPENDOT_TEST_PROJECT;$grant.Session=$id
+   $sql=$reader.GetMethod('Observe',$static).Invoke($null,@($grant))
+   $accepted=0
+   foreach($record in (QueryMonitor $sql)){
+     if($reader.GetMethod('Accept',$static).Invoke($null,@($grant,$record))){$accepted++}
+     if($reader.GetMethod('Accept',$static).Invoke($null,@($grant,$record))){throw 'Duplicate monitor notification'}
+   }
+   if($accepted -ne 1){throw "Unexpected final response count $accepted"}
+ }
+ Write-Output 'PASS real engine database discovery and one completion per each of three sessions'
  $env:OPENDOT_TEST_DIR
 }finally{$type.GetMethod('Exit',$flags).Invoke($d,@())}
+
 
 
