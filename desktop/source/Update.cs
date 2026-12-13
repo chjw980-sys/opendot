@@ -10,7 +10,7 @@ using System.Web.Script.Serialization;
 using System.Windows;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyVersion("1.1.1.0")]
 
 namespace OpenDot {
     internal sealed class UpdateManifest {
@@ -266,6 +266,7 @@ namespace OpenDot {
         }
     }
 }
+
 
 
 

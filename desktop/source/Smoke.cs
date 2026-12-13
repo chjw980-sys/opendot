@@ -20,7 +20,7 @@ namespace OpenDot {
             GlyphTypeface face;
             var typeface=new Typeface(text.FontFamily,text.FontStyle,text.FontWeight,text.FontStretch);
             return typeface.TryGetGlyphTypeface(out face) && face.CharacterToGlyphMap.ContainsKey('한')
-                && face.FontUri.ToString().EndsWith("/wantedsans-"+weight+".otf",StringComparison.OrdinalIgnoreCase);
+                && face.FontUri.ToString().EndsWith("/suit-"+weight+".ttf",StringComparison.OrdinalIgnoreCase);
         }
         static void WaitUntil(Func<bool> predicate,int limit){
             var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(30)};
@@ -84,7 +84,7 @@ namespace OpenDot {
                 var d=new Desktop(app,journal);d.Start(true);
                 var badge=(TextBlock)d.Orb.FindName("Badge");
                 Check(UsesPackagedFace(d.Find<TextBlock>("FocusDescription"),"regular"),"body resolves embedded Korean regular");
-                Check(UsesPackagedFace(d.Find<TextBlock>("Greeting"),"semibold"),"heading resolves embedded Korean semibold");
+                Check(UsesPackagedFace(d.Find<TextBlock>("Greeting"),"medium"),"heading resolves embedded Korean medium");
                 Check(UsesPackagedFace(badge,"medium") && UsesPackagedFace((TextBlock)d.Orb.FindName("News"),"semibold"),"companion resolves badge and bubble fonts");
                 Check(d.Orb.Topmost && d.Orb.IsVisible && badge.Text.StartsWith("대기 중"),"idle companion");
                 Capture(d.Workspace,Path.Combine(dir,"first-run.png"));
@@ -175,6 +175,8 @@ namespace OpenDot {
         }
     }
 }
+
+
 
 
 

@@ -60,7 +60,7 @@ namespace OpenDot {
             ApplySavedTheme();
             Workspace = WindowFrom("Workspace.xaml"); Orb = WindowFrom("Companion.xaml");
             Localization.ApplyMarkup(Workspace);Localization.ApplyMarkup(Orb);
-            var uiFont=new FontFamily(new Uri("pack://application:,,,/OpenDot;component/"),"./fonts/#Wanted Sans");
+            var uiFont=new FontFamily(new Uri("pack://application:,,,/OpenDot;component/"),"./fonts/#SUIT");
             Workspace.FontFamily=Orb.FontFamily=uiFont;
             foreach(string name in new[]{"idle","thinking","working","completed"})art.Add(name,Artwork(name));
             var logo=Artwork("logo");Find<Image>("Mark").Source=logo;Workspace.Icon=logo;Orb.Icon=logo;
@@ -386,6 +386,7 @@ namespace OpenDot {
         }
     }
 }
+
 
 
 

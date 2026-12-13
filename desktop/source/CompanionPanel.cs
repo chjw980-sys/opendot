@@ -12,7 +12,7 @@ namespace OpenDot {
         enum MiniPage { Inbox, Progress, Answer, Review, Chat }
         MiniPage miniPage;
         Entry miniItem,bubbleItem;
-        readonly TextBlock miniTitle=new TextBlock{FontSize=20,FontWeight=FontWeights.SemiBold,VerticalAlignment=VerticalAlignment.Center};
+        readonly TextBlock miniTitle=new TextBlock{FontSize=19,FontWeight=FontWeights.Medium,VerticalAlignment=VerticalAlignment.Center};
         readonly ScrollViewer miniScroll=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
         readonly StackPanel miniFooter=new StackPanel();
         Button miniBack;
@@ -42,7 +42,7 @@ namespace OpenDot {
             };
             var window=new Window{Title=Localization.Text("OpenDot 컴패니언"),Topmost=true,ShowInTaskbar=false,ResizeMode=ResizeMode.NoResize,
                 WindowStyle=WindowStyle.None,AllowsTransparency=true,Background=Brushes.Transparent,FontFamily=Workspace.FontFamily,
-                FontSize=14,UseLayoutRounding=true,Content=new Border{Background=Color("Panel"),BorderBrush=Color("Line"),
+                FontSize=14,UseLayoutRounding=true,SnapsToDevicePixels=true,Content=new Border{Background=Color("Panel"),BorderBrush=Color("Line"),
                 BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(16),Child=layout}};
             window.Closing+=delegate(object sender,CancelEventArgs e){if(!closing){e.Cancel=true;window.Hide();}};
             window.PreviewKeyDown+=delegate(object sender,KeyEventArgs e){
@@ -152,3 +152,4 @@ namespace OpenDot {
         }
     }
 }
+

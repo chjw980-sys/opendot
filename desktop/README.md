@@ -27,3 +27,5 @@ UI 검사는 OpenDot.exe --self-test <시험폴더>, 합성 모델 연동 검사
 - **업무 기록 → Agent · Skill → 새 Agent · Skill 설계**. 원하는 업무를 적어 모델에서 역할·절차·출력 기준을 제안받거나 직접 작성합니다. 이름과 정의를 검토한 뒤 등록하면 전용 OpenCode 대화에서 호출할 수 있습니다. 수정은 새 버전 승인이 필요합니다. 실행 권한은 텍스트 대화 범위입니다.
 - **설정 → OpenCode 연결 점검**. 구성한 모델로 짧은 시험 대화 두 건을 보내 엔진 실행과 같은 세션의 응답을 확인합니다. 점검은 빈 임시 작업 폴더에서 수행하며 현재 대화 기록에는 추가하지 않습니다. OpenCode 자체 세션 기록에는 시험 대화가 남을 수 있습니다.
 - **사내 채널 발행**. 관리자는 update-support/New-SignedChannel.ps1에 AppExe, OutputParent, SignerThumbprint, Notes를 전달합니다. 스크립트는 인증서 저장소의 RSA 개인키로 매니페스트에 서명하고 버전별 채널 폴더를 만듭니다. 개인키는 내보내지 않습니다. 공개키는 조직이 별도 확인 후 정책에 등록합니다.
+
+SUIT Regular/Medium/SemiBold 3종을 실행본에 내장했다. 작은 상태 글자는 13px, 홈 인사는 28px Medium으로 조정했다. 원본 커밋은 sun-typeface/SUIT의 55118d981336d8fce005eb62888c12c0568ef7b0이며 SIL Open Font License 1.1을 포함한다.
