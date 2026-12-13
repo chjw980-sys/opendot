@@ -19,3 +19,11 @@ UI 검사는 OpenDot.exe --self-test <시험폴더>, 합성 모델 연동 검사
 관리자는 Windows 컴퓨터 정책 HKLM\SOFTWARE\Policies\OpenDot\PortableUpdate에 문자열 ChannelDirectory(승인된 절대 폴더 경로)와 RsaPublicKeyXml(RSA 공개키 XML)을 배치합니다. 사용자는 이 폴더에 읽기 권한, 앱 설치 폴더에 교체 권한이 필요합니다. 사내 개인 서명키는 배포물에 포함하지 않습니다.
 
 채널에는 OpenDot.exe, manifest.json, manifest.sig 세 파일을 둡니다. JSON 필드는 Product = OpenDot, Platform = windows-x64-portable, File = OpenDot.exe, Version = 네 자리 어셈블리 버전, Sha256 = 실행 파일의 SHA-256 16진수, Notes = 변경 요약입니다. 관리자가 매니페스트의 정확한 바이트를 RSA 2048비트 이상 PKCS#1 v1.5 SHA-256으로 서명해 바이너리 manifest.sig를 생성합니다. 후보 버전은 설치본보다 높아야 합니다. 이 업데이트는 앱 EXE를 교체하며 동봉 엔진 교체는 전체 ZIP 배포로 처리합니다. GitHub ZIP의 Windows 실행 허용 여부와 사내 채널 정책은 조직에서 확인해야 합니다.
+
+## 1.1 사용 흐름
+
+- **설치 또는 휴대용 실행**. Windows x64 MSI는 현재 사용자 시작 메뉴에 앱을 등록합니다. 설치형은 MSI로 업데이트하고, 휴대용은 전체 ZIP 또는 사내 승인 채널을 사용합니다. 앱을 바꿀 때 트레이에서 종료하세요. 두 방식 모두 같은 계정의 업무 기록을 사용합니다.
+- **도구 → 한국어 / English**. 다음 실행부터 선택한 언어로 표시합니다. 좁은 홈에서는 방해 금지와 종료가 도구 메뉴로 이동합니다. 업무 원문·모델 출력은 원래 언어로 표시합니다.
+- **업무 기록 → Agent · Skill → 새 Agent · Skill 설계**. 원하는 업무를 적어 모델에서 역할·절차·출력 기준을 제안받거나 직접 작성합니다. 이름과 정의를 검토한 뒤 등록하면 전용 OpenCode 대화에서 호출할 수 있습니다. 수정은 새 버전 승인이 필요합니다. 실행 권한은 텍스트 대화 범위입니다.
+- **설정 → OpenCode 연결 점검**. 구성한 모델로 짧은 시험 대화 두 건을 보내 엔진 실행과 같은 세션의 응답을 확인합니다. 점검은 빈 임시 작업 폴더에서 수행하며 현재 대화 기록에는 추가하지 않습니다. OpenCode 자체 세션 기록에는 시험 대화가 남을 수 있습니다.
+- **사내 채널 발행**. 관리자는 update-support/New-SignedChannel.ps1에 AppExe, OutputParent, SignerThumbprint, Notes를 전달합니다. 스크립트는 인증서 저장소의 RSA 개인키로 매니페스트에 서명하고 버전별 채널 폴더를 만듭니다. 개인키는 내보내지 않습니다. 공개키는 조직이 별도 확인 후 정책에 등록합니다.

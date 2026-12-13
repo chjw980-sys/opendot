@@ -29,14 +29,14 @@ namespace OpenDot {
             Uri uri;
             if(!Uri.TryCreate(Address,UriKind.Absolute,out uri) || !(uri.Scheme=="https" || (uri.Scheme=="http" && uri.IsLoopback)) ||
                 uri.UserInfo!="" || uri.Query!="" || uri.Fragment!="" || Address.Contains("{"))
-                throw new ArgumentException("HTTPS 기본 주소를 입력하세요. 로컬 서버는 HTTP도 사용할 수 있어요.");
+                throw new ArgumentException(Localization.Text("HTTPS 기본 주소를 입력하세요. 로컬 서버는 HTTP도 사용할 수 있어요."));
             Address=uri.AbsoluteUri.TrimEnd('/');
             const string suffix="/chat/completions";
             if(Address.EndsWith(suffix,StringComparison.OrdinalIgnoreCase))Address=Address.Substring(0,Address.Length-suffix.Length);
             if(String.IsNullOrWhiteSpace(Model) || !Regex.IsMatch(Model,@"\A[A-Za-z0-9._:/-]{1,200}\z"))
-                throw new ArgumentException("공급자가 지정한 모델 ID를 입력하세요.");
+                throw new ArgumentException(Localization.Text("공급자가 지정한 모델 ID를 입력하세요."));
             if(String.IsNullOrWhiteSpace(Key) || Key.Contains("\r") || Key.Contains("\n"))
-                throw new ArgumentException("API 키를 확인하세요.");
+                throw new ArgumentException(Localization.Text("API 키를 확인하세요."));
         }
         internal static ApiProfile Load(string file){
             if(!File.Exists(file))return null;
@@ -60,14 +60,14 @@ namespace OpenDot {
                 using(var body=new StringContent(payload,Encoding.UTF8,"application/json"))
                 using(var response=await client.PostAsync(Address+"/chat/completions",body,stop)){
                     int code=(int)response.StatusCode;
-                    if(!response.IsSuccessStatusCode)throw new ArgumentException("HTTP "+code+" · "+(code==401||code==403?"키와 모델 접근 권한을 확인하세요.":code==404?"주소와 모델명을 확인하세요.":"공급자의 요청 처리 상태를 확인하세요."));
+                    if(!response.IsSuccessStatusCode)throw new ArgumentException("HTTP "+code+" · "+(code==401||code==403?Localization.Text("키와 모델 접근 권한을 확인하세요."):code==404?Localization.Text("주소와 모델명을 확인하세요."):Localization.Text("공급자의 요청 처리 상태를 확인하세요.")));
                     var result=Json.DeserializeObject(await response.Content.ReadAsStringAsync()) as Dictionary<string,object>;
                     object choices,msg,content;
                     var list=result!=null && result.TryGetValue("choices",out choices)?choices as object[]:null;
                     var first=list!=null && list.Length>0?list[0] as Dictionary<string,object>:null;
                     var message=first!=null && first.TryGetValue("message",out msg)?msg as Dictionary<string,object>:null;
                     if(message==null || !message.TryGetValue("content",out content) || String.IsNullOrWhiteSpace(content as string))
-                        throw new ArgumentException("모델의 텍스트 답변을 확인하지 못했어요.");
+                        throw new ArgumentException(Localization.Text("모델의 텍스트 답변을 확인하지 못했어요."));
                 }
             }
         }
@@ -89,33 +89,49 @@ namespace OpenDot {
             try{saved=ApiProfile.Load(ProfileFile);}catch(Exception){unreadable=true;}
             var initial=saved??ApiProfile.Detect();
             var box=new StackPanel{Margin=new Thickness(24)};
-            var dialog=new Window{Title="OpenDot 설정",Owner=Workspace,Width=438,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
+            var dialog=new Window{Title=Localization.Text("OpenDot 설정"),Owner=Workspace,Width=438,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
                 WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Color("Canvas"),FontFamily=Workspace.FontFamily,Content=box};
-            box.Children.Add(Label("모델 연결",22,"Text"));
-            box.Children.Add(Label("OpenAI 호환 API의 기본 주소와 모델 ID를 입력하세요.",14,"Body"));
-            var address=new TextBox{Text=initial.Address??"",AcceptsReturn=false,Padding=new Thickness(10),ToolTip="https://호스트/v1"};
+            box.Children.Add(Label(Localization.Text("모델 연결"),22,"Text"));
+            box.Children.Add(Label(Localization.Text("OpenAI 호환 API의 기본 주소와 모델 ID를 입력하세요."),14,"Body"));
+            var address=new TextBox{Text=initial.Address??"",AcceptsReturn=false,Padding=new Thickness(10),ToolTip=Localization.Text("https://호스트/v1")};
             var key=new PasswordBox{Password=initial.Key??"",Padding=new Thickness(10)};
             var model=new TextBox{Text=initial.Model??"",AcceptsReturn=false,Padding=new Thickness(10)};
-            foreach(var pair in new[]{Tuple.Create<string,Control>("API 주소",address),Tuple.Create<string,Control>("API 키",key),Tuple.Create<string,Control>("모델명",model)}){
+            foreach(var pair in new[]{Tuple.Create<string,Control>(Localization.Text("API 주소"),address),Tuple.Create<string,Control>(Localization.Text("API 키"),key),Tuple.Create<string,Control>(Localization.Text("모델명"),model)}){
                 box.Children.Add(new Label{Content=pair.Item1,Target=pair.Item2,Padding=new Thickness(0,8,0,3)});box.Children.Add(pair.Item2);
             }
-            var status=Label(unreadable?"저장된 연결을 읽을 수 없어요. 다시 입력해 주세요.":saved!=null?"저장된 연결입니다.":initial.Address!=null||initial.Model!=null||initial.Key!=null?"환경변수에서 찾은 값을 채웠어요. 주소와 모델을 확인하세요.":"테스트하면 입력한 주소로 짧은 확인 메시지를 보냅니다.",13,"Muted");
+            var status=Label(unreadable?Localization.Text("저장된 연결을 읽을 수 없어요. 다시 입력해 주세요."):saved!=null?Localization.Text("저장된 연결입니다."):initial.Address!=null||initial.Model!=null||initial.Key!=null?Localization.Text("환경변수에서 찾은 값을 채웠어요. 주소와 모델을 확인하세요."):Localization.Text("테스트하면 입력한 주소로 짧은 확인 메시지를 보냅니다."),13,"Muted");
             box.Children.Add(status);
-            var submit=new Button{Content="연결 테스트 후 저장",Background=Color("Accent"),Foreground=Color("OnAccent")};box.Children.Add(submit);
+            var submit=new Button{Content=Localization.Text("연결 테스트 후 저장"),Background=Color("Accent"),Foreground=Color("OnAccent")};box.Children.Add(submit);
             using(var cancel=new CancellationTokenSource()){
                 dialog.Closed+=delegate{cancel.Cancel();};
                 submit.Click+=async delegate{
-                    box.IsEnabled=false;status.Text="모델 응답을 확인하고 있어요…";
+                    box.IsEnabled=false;status.Text=Localization.Text("모델 응답을 확인하고 있어요…");
                     try{
                         var profile=new ApiProfile{Address=address.Text.Trim(),Key=key.Password.Trim(),Model=model.Text.Trim()};
                         profile.Validate();await profile.Probe(cancel.Token);cancel.Token.ThrowIfCancellationRequested();
                         profile.Save(ProfileFile);
                         if(saved==null || saved.Address!=profile.Address || saved.Model!=profile.Model){Data.ChatThread=null;Data.EngineSession=null;Commit();}
-                        saved=profile;status.Text="연결됐어요. 저장한 모델로 대화할 수 있어요.";
+                        saved=profile;status.Text=Localization.Text("연결됐어요. 저장한 모델로 대화할 수 있어요.");
                     }catch(ArgumentException e){status.Text=e.Message;}
-                    catch(OperationCanceledException){status.Text="응답 시간이 초과됐어요.";}
-                    catch(HttpRequestException){status.Text="주소, 네트워크 연결, 인증서를 확인하세요.";}
-                    catch(Exception){status.Text="응답 형식 또는 설정 파일의 저장 권한을 확인하세요.";}
+                    catch(OperationCanceledException){status.Text=Localization.Text("응답 시간이 초과됐어요.");}
+                    catch(HttpRequestException){status.Text=Localization.Text("주소, 네트워크 연결, 인증서를 확인하세요.");}
+                    catch(Exception){status.Text=Localization.Text("응답 형식 또는 설정 파일의 저장 권한을 확인하세요.");}
+                    finally{box.IsEnabled=true;}
+                };
+                var engineTest=new Button{Content=Localization.Text("OpenCode 연결 점검"),Margin=new Thickness(0,8,0,0),ToolTip=Localization.Text("입력한 모델로 짧은 시험 대화 두 건을 보내 같은 세션의 응답을 확인합니다.")};
+                box.Children.Add(engineTest);
+                engineTest.Click+=async delegate{
+                    box.IsEnabled=false;
+                    try{
+                        var profile=new ApiProfile{Address=address.Text.Trim(),Key=key.Password.Trim(),Model=model.Text.Trim()};
+                        profile.Validate();
+                        if(engine==null)throw new InvalidOperationException();
+                        status.Text=Localization.Text("OpenCode에서 시험 대화 두 건을 확인하고 있어요…");
+                        await SiteCheck.VerifyConversation(engine,profile,cancel.Token);
+                        status.Text=Localization.Text("OpenCode 연결 확인 완료 · 같은 세션에서 답변 두 건을 받았어요.");
+                    }catch(ArgumentException e){status.Text=e.Message;}
+                    catch(OperationCanceledException){status.Text=Localization.Text("OpenCode 연결 점검이 중단되었거나 시간이 초과됐어요.");}
+                    catch(Exception){status.Text=Localization.Text("OpenCode 대화 실패 · 엔진 실행 권한, 모델 권한, 연결 설정을 확인하세요.");}
                     finally{box.IsEnabled=true;}
                 };
                 dialog.ShowDialog();
@@ -123,3 +139,4 @@ namespace OpenDot {
         }
     }
 }
+

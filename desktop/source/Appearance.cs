@@ -24,12 +24,12 @@ namespace OpenDot {
         }
         void SelectTheme(){
             var stack=new StackPanel{Margin=new Thickness(22)};
-            var win=new Window{Title="화면 테마",Owner=Workspace,Content=stack,SizeToContent=SizeToContent.WidthAndHeight,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=Workspace.FontFamily,Background=Color("Canvas")};
-            stack.Children.Add(Label("다음 실행부터 적용할 테마",16,"Text"));
-            foreach(var pair in new[]{Tuple.Create("화이트","light"),Tuple.Create("먹색","dark"),Tuple.Create("Windows 설정 사용","system")}){
+            var win=new Window{Title=Localization.Text("화면 테마"),Owner=Workspace,Content=stack,SizeToContent=SizeToContent.WidthAndHeight,WindowStartupLocation=WindowStartupLocation.CenterOwner,FontFamily=Workspace.FontFamily,Background=Color("Canvas")};
+            stack.Children.Add(Label(Localization.Text("다음 실행부터 적용할 테마"),16,"Text"));
+            foreach(var pair in new[]{Tuple.Create(Localization.Text("화이트"),"light"),Tuple.Create(Localization.Text("먹색"),"dark"),Tuple.Create(Localization.Text("Windows 설정 사용"),"system")}){
                 var choice=pair;stack.Children.Add(ActionButton(choice.Item1,delegate{
                     try{Directory.CreateDirectory(Path.GetDirectoryName(path));File.WriteAllText(ThemeFile,choice.Item2);win.Close();}
-                    catch(IOException){MessageBox.Show(win,"테마 설정을 저장할 수 없습니다.");}
+                    catch(IOException){MessageBox.Show(win,Localization.Text("테마 설정을 저장할 수 없습니다."));}
                 }));
             }
             win.ShowDialog();

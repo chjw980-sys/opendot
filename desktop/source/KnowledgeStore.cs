@@ -75,28 +75,28 @@ namespace OpenDot {
         public string Decision(string intent){var row=Choices.Find(x=>x.Key==Key(intent));return row==null?"":row.Choice;}
         public void Register(Entry source,string operation){
             if(source==null || source.Demo || source.State!="done" || !Memory.Any(x=>x.Id==source.Id) ||
-                operation!=Intent(source) || (operation!="목록 변경 비교" && operation!="공통 행 찾기"))throw new InvalidOperationException("확인된 성공 출처와 허용 연산을 선택하세요.");
+                operation!=Intent(source) || (operation!="목록 변경 비교" && operation!="공통 행 찾기"))throw new InvalidOperationException(Localization.Text("확인된 성공 출처와 허용 연산을 선택하세요."));
             if(!Pairs.Any(x=>x.Source==source.Id && x.Operation==operation))Pairs.Add(new SkillPair{Source=source.Id,Pattern=Key(operation),Operation=operation,Version="1"});
         }
         public string Invoke(SkillPair pair,IEnumerable<Entry> rows,string a,string b){
             var source=Allowed(rows).FirstOrDefault(e=>e.Id==pair.Source && e.State=="done");
             if(!Pairs.Contains(pair) || source==null || pair.Version!="1" || pair.Pattern!=Key(pair.Operation) || Intent(source)!=pair.Operation)
-                throw new InvalidOperationException("정의 또는 근거가 변경되어 다시 승인해야 합니다.");
-            if(a.Length>24000 || b.Length>24000)throw new InvalidOperationException("입력은 목록당 24,000자까지입니다.");
+                throw new InvalidOperationException(Localization.Text("정의 또는 근거가 변경되어 다시 승인해야 합니다."));
+            if(a.Length>24000 || b.Length>24000)throw new InvalidOperationException(Localization.Text("입력은 목록당 24,000자까지입니다."));
             if(pair.Operation=="목록 변경 비교")return Journal.Compare(a,b);
-            if(pair.Operation!="공통 행 찾기")throw new InvalidOperationException("등록된 연산만 실행할 수 있습니다.");
+            if(pair.Operation!="공통 행 찾기")throw new InvalidOperationException(Localization.Text("등록된 연산만 실행할 수 있습니다."));
             Func<string,IEnumerable<string>> lines=s=>s.Split(new[]{'\n','\r'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim()).Where(x=>x.Length>0);
             var common=lines(a).Intersect(lines(b),StringComparer.Ordinal).ToArray();
-            return common.Length==0?"공통 행 없음":String.Join("\n",common);
+            return common.Length==0?Localization.Text("공통 행 없음"):String.Join("\n",common);
         }
         public static bool Pending(Entry e){return e.State!="done" && e.State!="rejected";}
         public static string Improve(string original){
             if(String.IsNullOrWhiteSpace(original))return "";
             if((original.Contains("버전") || original.Contains("시각")) && original.Length<=25)return original;
             var lines=new List<string>{original};
-            if(!Has(original,"폴더","대상","점검표","입력"))lines.Add("대상과 허용 범위: [사용할 입력을 지정]");
-            if(!Has(original,"형식","목록","요약","표로"))lines.Add("결과 형식: [원하는 형식을 지정]");
-            if(!Has(original,"검증","확인"))lines.Add("완료 기준: [결과를 확인할 방법을 지정]");
+            if(!Has(original,"폴더","대상","점검표","입력"))lines.Add(Localization.Text("대상과 허용 범위: [사용할 입력을 지정]"));
+            if(!Has(original,"형식","목록","요약","표로"))lines.Add(Localization.Text("결과 형식: [원하는 형식을 지정]"));
+            if(!Has(original,"검증","확인"))lines.Add(Localization.Text("완료 기준: [결과를 확인할 방법을 지정]"));
             return String.Join("\n",lines);
         }
         public int IdleBatch(IEnumerable<Entry> rows,bool foreground,bool idle,int budget,DateTime now){
@@ -116,12 +116,12 @@ namespace OpenDot {
             if(indexed>0)Indexed=now;return indexed;
         }
         public static string Manifest(string operation){
-            if(operation!="공통 행 찾기" && operation!="목록 변경 비교")throw new InvalidOperationException("허용하지 않은 정의입니다.");
+            if(operation!="공통 행 찾기" && operation!="목록 변경 비교")throw new InvalidOperationException(Localization.Text("허용하지 않은 정의입니다."));
             return "OpenDot-Skill/1\nAgent="+operation+"\nSkill="+operation+"\nInputs=two-text-lists\nPermission=memory-only";
         }
         public static string ReadManifest(string text){
             foreach(var name in new[]{"공통 행 찾기","목록 변경 비교"})if(text==Manifest(name))return name;
-            throw new InvalidOperationException("정의 형식 또는 요청 권한을 확인하세요. 허용된 로컬 정의만 가져올 수 있습니다.");
+            throw new InvalidOperationException(Localization.Text("정의 형식 또는 요청 권한을 확인하세요. 허용된 로컬 정의만 가져올 수 있습니다."));
         }
         public string BriefDue(DateTime now){
             string key=now.ToString("yyyy-MM-dd");

@@ -1,0 +1,1 @@
+OpenDot is managed by Windows Installer.

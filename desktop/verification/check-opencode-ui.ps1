@@ -36,12 +36,20 @@ try{
        if($candidate -eq 'wrong' -and $status.Text -notmatch '401'){throw "Expected 401: $($status.Text)"}
        if($candidate -eq 'fixture' -and (!(Test-Path $file) -or $status.Text -notmatch '연결됐어요')){throw "Save failed: $($status.Text)"}
      }
+     $key.Password='fixture'
+     $testLink=@($dialog.Content.Children | Where-Object {$_ -is [Windows.Controls.Button] -and $_.Content -eq 'OpenCode 연결 점검'})[0]
+     Click $testLink
+     $timer.Restart()
+     while(!$testLink.IsEnabled -and $timer.Elapsed.TotalSeconds -lt 93){Pump 60}
+     if($status.Text -notmatch '같은 세션'){throw "Engine site check failed: $($status.Text)"}
+     if($data.EngineSession -or $data.Items.Count){throw 'Site check modified the user conversation'}
      if([Text.Encoding]::UTF8.GetString([IO.File]::ReadAllBytes($file)).Contains('fixture')){throw 'Key stored in plaintext'}
    }catch{$script:settingsFailure=$_}finally{$dialog.Close()}
  }
  [void]$ws.Dispatcher.BeginInvoke($settingsCheck)
  Click $ws.FindName('ApiSettings')
  if($script:settingsFailure){throw $script:settingsFailure}
+ Write-Output 'PASS settings engine preflight with two turns and no change to user chat'
  Write-Output 'PASS API settings detection, authentication failure, encrypted save and retained valid profile'
  foreach($turn in 1,2){
  $ws.FindName('ChatInput').Text=if($turn -eq 1){'연결을 확인해 줘.'}else{'같은 대화인지 한 번 더 확인해 줘.'}
@@ -114,9 +122,17 @@ try{
    }
    if($accepted -ne 1){throw "Unexpected final response count $accepted"}
  }
+ $factory=$assembly.GetType('OpenDot.FactoryTests')
+ $profile=$assembly.GetType('OpenDot.ApiProfile').GetMethod('Load',$static).Invoke($null,@([IO.Path]::Combine($env:OPENDOT_TEST_DIR,'api-profile.bin')))
+ $task=$factory.GetMethod('VerifyEngine',$static).Invoke($null,@($env:OPENDOT_OPENCODE_EXE,[IO.Path]::Combine($env:OPENDOT_TEST_DIR,'agent-project'),$profile))
+ while(!$task.IsCompleted){Pump 40}
+ $task.GetAwaiter().GetResult()
+ Write-Output 'PASS generated agent runs approved definition in a dedicated two-turn OpenCode session'
  Write-Output 'PASS real engine database discovery and one completion per each of three sessions'
  $env:OPENDOT_TEST_DIR
 }finally{$type.GetMethod('Exit',$flags).Invoke($d,@())}
+
+
 
 
 

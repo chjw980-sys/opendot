@@ -34,9 +34,11 @@ namespace OpenDot {
                 try{PortableUpdate.Install(install,stage,data,policy,delegate{File.WriteAllText(journal,"changed");return false;});}catch(InvalidDataException){rejected=true;}
                 if(!rejected || File.ReadAllText(journal)!="fixture" || AssemblyName.GetAssemblyName(old).Version!=new Version(0,9,0,0))throw new Exception("rollback");
                 stage=PortableUpdate.Stage(policy,m,install,old);
-                PortableUpdate.Install(install,stage,data,policy,delegate{return true;});
+                new Journal().Save(journal);
+                PortableUpdate.Install(install,stage,data,policy,PortableUpdate.Probe);
                 if(AssemblyName.GetAssemblyName(old).Version!=PortableUpdate.Current)throw new Exception("install");
             }
         }
     }
 }
+

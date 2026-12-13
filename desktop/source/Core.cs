@@ -66,15 +66,15 @@ namespace OpenDot {
             var a = Lines(before); var b = Lines(after);
             var added = b.Except(a,StringComparer.Ordinal).ToArray();
             var removed = a.Except(b,StringComparer.Ordinal).ToArray();
-            return String.Format("추가 {0}개 · 삭제 {1}개 · 유지 {2}개", added.Length, removed.Length, a.Count-removed.Length)
-                + Section("추가된 항목",added) + Section("삭제된 항목",removed);
+            return String.Format(Localization.Text("추가 {0}개 · 삭제 {1}개 · 유지 {2}개"), added.Length, removed.Length, a.Count-removed.Length)
+                + Section(Localization.Text("추가된 항목"),added) + Section(Localization.Text("삭제된 항목"),removed);
         }
         static List<string> Lines(string text) {
             return text.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries)
                 .Select(s=>s.Trim()).Where(s=>s.Length>0).Distinct(StringComparer.Ordinal).ToList();
         }
         static string Section(string title,string[] rows) {
-            return "\n\n"+title+"\n"+(rows.Length==0 ? "없음" : String.Join("\n",rows));
+            return "\n\n"+title+"\n"+(rows.Length==0 ? Localization.Text("없음") : String.Join("\n",rows));
         }
     }
 }

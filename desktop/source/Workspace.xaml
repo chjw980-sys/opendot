@@ -4,14 +4,14 @@
    <StackPanel>
     <DockPanel Margin="0,0,0,12">
      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left"><Image Name="Mark" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="opendot." FontFamily="Segoe UI" Margin="8,0,0,0" FontSize="24" FontWeight="Bold"/></StackPanel>
-     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
       <CheckBox Name="Quiet" Content="방해 금지" Foreground="{DynamicResource Muted}" Margin="0,0,14,0" VerticalAlignment="Center"/>
       <Button Name="MoreTools" Content="도구" Padding="8,4" Background="Transparent"/>
       <Button Name="HistoryTools" Content="업무 기록" Padding="8,4" Background="Transparent"/>
       <Button Name="ApiSettings" Content="설정" Padding="9,4" Background="Transparent" ToolTip="모델 API 설정"/>
       <Button Name="ShowOrb" Content="알림" Padding="9,4" Background="Transparent"/>
       <Button Name="Quit" FontFamily="Segoe MDL2 Assets" Content="&#xE7E8;" AutomationProperties.Name="앱 종료" ToolTip="앱 종료" Padding="9,4" Background="Transparent"/>
-     </StackPanel>
+     </WrapPanel>
     </DockPanel>
     <UniformGrid Columns="4" Rows="1">
      <Button Name="TodayButton" Content="홈" Padding="8,6" Margin="0,0,3,0"/>
@@ -74,6 +74,7 @@
   </ScrollViewer>
  </DockPanel>
 </Window>
+
 
 
 

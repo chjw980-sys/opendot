@@ -58,6 +58,7 @@ namespace OpenDot {
             try {
                                 UpdateTests.Run(Path.Combine(dir,"update-lab"));
                 KnowledgeTests.Run();
+                FactoryTests.Run();
                 MonitorTests.Run();
                 var guard=new GuardedEdit(Path.Combine(dir,"reviews"));
                 var note=Path.Combine(dir,"note.txt");File.WriteAllText(note,"v1");
@@ -174,6 +175,7 @@ namespace OpenDot {
         }
     }
 }
+
 
 
 

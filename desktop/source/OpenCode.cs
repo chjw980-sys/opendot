@@ -41,7 +41,7 @@ namespace OpenDot {
             var serializer=new JavaScriptSerializer();
             string inlineConfig=start.EnvironmentVariables["OPENCODE_CONFIG_CONTENT"];
             var config=String.IsNullOrWhiteSpace(inlineConfig)?new Dictionary<string,object>():serializer.Deserialize<Dictionary<string,object>>(inlineConfig);
-            if(config==null)throw new InvalidOperationException("OpenCode 설정을 확인하세요.");
+            if(config==null)throw new InvalidOperationException(Localization.Text("OpenCode 설정을 확인하세요."));
             const string chatAgent="opendot-reviewed-chat";
             object configuredAgents;
             var agents=config.TryGetValue("agent",out configuredAgents)?configuredAgents as Dictionary<string,object>:null;
@@ -91,7 +91,7 @@ namespace OpenDot {
                     }
                     await diagnostics;await Task.Run((Action)process.WaitForExit);stop.ThrowIfCancellationRequested();
                     if(failed || process.ExitCode!=0 || !finished || reply.Length==0)
-                        throw new InvalidOperationException("답변을 끝까지 받지 못했습니다. OpenCode의 모델 연결 및 세션 상태를 확인하세요.");
+                        throw new InvalidOperationException(Localization.Text("답변을 끝까지 받지 못했습니다. OpenCode의 모델 연결 및 세션 상태를 확인하세요."));
                     return reply.ToString();
                 }
             }

@@ -25,9 +25,10 @@ server.listen(0,"127.0.0.1",()=>{
 
  const child=cp.spawn("powershell.exe",["-NoProfile","-STA","-File",path.join(lab,"check-opencode-ui.ps1")],{cwd:project,env,windowsHide:true});
  child.stdout.pipe(process.stdout);child.stderr.pipe(process.stderr);child.stdin.end();
- const timer=setTimeout(()=>{child.kill();},90000);
+ const timer=setTimeout(()=>{child.kill();},180000);
  child.on("exit",code=>{clearTimeout(timer);server.close();console.log("test directory",root);process.exitCode=code??1});
 });
+
 
 
 

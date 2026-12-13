@@ -22,9 +22,9 @@ namespace OpenDot {
             miniTitle.Foreground=Color("Text");
             var layout=new DockPanel{Margin=new Thickness(15)};
             var header=new DockPanel{Margin=new Thickness(0,0,0,8)};
-            miniBack=ActionButton("‹",ShowInbox);miniBack.ToolTip="알림 목록";miniBack.Padding=new Thickness(9,3,9,3);miniBack.Margin=new Thickness(0,0,7,0);
+            miniBack=ActionButton("‹",ShowInbox);miniBack.ToolTip=Localization.Text("알림 목록");miniBack.Padding=new Thickness(9,3,9,3);miniBack.Margin=new Thickness(0,0,7,0);
             DockPanel.SetDock(miniBack,Dock.Left);header.Children.Add(miniBack);
-            var close=ActionButton("닫기",delegate{Panel.Hide();});close.Padding=new Thickness(9,4,9,4);
+            var close=ActionButton(Localization.Text("닫기"),delegate{Panel.Hide();});close.Padding=new Thickness(9,4,9,4);
             DockPanel.SetDock(close,Dock.Right);header.Children.Add(close);header.Children.Add(miniTitle);
             DockPanel.SetDock(header,Dock.Top);layout.Children.Add(header);
             DockPanel.SetDock(miniFooter,Dock.Bottom);layout.Children.Add(miniFooter);
@@ -32,15 +32,15 @@ namespace OpenDot {
             DockPanel.SetDock(miniComposer,Dock.Bottom);layout.Children.Add(miniComposer);
             DockPanel.SetDock(miniSend,Dock.Right);miniComposer.Children.Add(miniSend);miniComposer.Children.Add(miniInput);
             miniScroll.Content=panelRows;layout.Children.Add(miniScroll);
-            System.Windows.Automation.AutomationProperties.SetName(miniBack,"알림 목록으로");
-            System.Windows.Automation.AutomationProperties.SetName(miniInput,"OpenDot에게 메시지");
-            System.Windows.Automation.AutomationProperties.SetName(miniSend,"메시지 보내기");
+            System.Windows.Automation.AutomationProperties.SetName(miniBack,Localization.Text("알림 목록으로"));
+            System.Windows.Automation.AutomationProperties.SetName(miniInput,Localization.Text("OpenDot에게 메시지"));
+            System.Windows.Automation.AutomationProperties.SetName(miniSend,Localization.Text("메시지 보내기"));
             miniSend.Click+=delegate{SendFrom(miniInput,true);};
             miniInput.TextChanged+=delegate{miniSend.IsEnabled=!sending && !String.IsNullOrWhiteSpace(miniInput.Text);};
             miniInput.PreviewKeyDown+=delegate(object s,KeyEventArgs e){
                 if(e.Key==Key.Enter && Keyboard.Modifiers==ModifierKeys.None){e.Handled=true;SendFrom(miniInput,true);}
             };
-            var window=new Window{Title="OpenDot 컴패니언",Topmost=true,ShowInTaskbar=false,ResizeMode=ResizeMode.NoResize,
+            var window=new Window{Title=Localization.Text("OpenDot 컴패니언"),Topmost=true,ShowInTaskbar=false,ResizeMode=ResizeMode.NoResize,
                 WindowStyle=WindowStyle.None,AllowsTransparency=true,Background=Brushes.Transparent,FontFamily=Workspace.FontFamily,
                 FontSize=14,UseLayoutRounding=true,Content=new Border{Background=Color("Panel"),BorderBrush=Color("Line"),
                 BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(16),Child=layout}};
@@ -99,30 +99,30 @@ namespace OpenDot {
             double width,minHeight,maxHeight;
             switch(miniPage){
                 case MiniPage.Inbox:
-                    width=304;minHeight=128;maxHeight=300;miniTitle.Text="도착한 소식";
+                    width=304;minHeight=128;maxHeight=300;miniTitle.Text=Localization.Text("도착한 소식");
                     foreach(var e in Ordered().Where(x=>Order(x)<3))AddRow(panelRows,e,OpenMiniItem);
-                    if(panelRows.Children.Count==0)panelRows.Children.Add(Label("새 소식이 없습니다.",14,"Muted"));
-                    FooterAction(actions,"메시지 쓰기",ShowMiniChat,true);
-                    FooterAction(actions,"전체 창 열기",delegate{Panel.Hide();ShowPage("today");},false);
+                    if(panelRows.Children.Count==0)panelRows.Children.Add(Label(Localization.Text("새 소식이 없습니다."),14,"Muted"));
+                    FooterAction(actions,Localization.Text("메시지 쓰기"),ShowMiniChat,true);
+                    FooterAction(actions,Localization.Text("전체 창 열기"),delegate{Panel.Hide();ShowPage("today");},false);
                     break;
                 case MiniPage.Chat:
-                    width=464;minHeight=280;maxHeight=512;miniTitle.Text="OpenDot 대화";
+                    width=464;minHeight=280;maxHeight=512;miniTitle.Text=Localization.Text("OpenDot 대화");
                     Conversation(panelRows);
                     break;
                 default:
                     bool review=miniPage==MiniPage.Review,progress=miniPage==MiniPage.Progress;
                     width=review?432:progress?320:392;
                     minHeight=review?196:progress?132:162;maxHeight=review?432:progress?240:370;
-                    miniTitle.Text=review?"승인 검토":progress?"진행 상황":miniItem.State=="failed"?"요청 실패":miniItem.State=="rejected"?"검토 결과":"답변 및 결과";
+                    miniTitle.Text=review?Localization.Text("승인 검토"):progress?Localization.Text("진행 상황"):miniItem.State=="failed"?Localization.Text("요청 실패"):miniItem.State=="rejected"?Localization.Text("검토 결과"):Localization.Text("답변 및 결과");
                     var item=miniItem;
                     var title=Label(item.Title,16,"Text");title.FontWeight=FontWeights.SemiBold;panelRows.Children.Add(title);
-                    panelRows.Children.Add(Label(State(item)+"  ·  "+(item.Demo?"합성 시연":item.Prompt==null?"로컬 비교":"OpenCode"),12,"Muted"));
+                    panelRows.Children.Add(Label(State(item)+"  ·  "+(item.Demo?Localization.Text("합성 시연"):item.Prompt==null?Localization.Text("로컬 비교"):"OpenCode"),12,"Muted"));
                     if(item.Prompt!=null && item.Title!=item.Prompt)panelRows.Children.Add(Label(item.Prompt,14,"Body"));
                     var body=Label(item.Body,16,"Body");body.LineHeight=25;panelRows.Children.Add(body);
                     if(review){
-                        FooterAction(actions,item.Demo?"시연 승인":"승인 후 파일 저장…",delegate{Approve(item,Panel);},true);
-                        FooterAction(actions,"거절",delegate{Decide(item,false);},false);
-                    }else if(item.Prompt!=null && item.Thread==Data.ChatThread)FooterAction(actions,"대화 이어가기",ShowMiniChat,true);
+                        FooterAction(actions,item.Demo?Localization.Text("시연 승인"):Localization.Text("승인 후 파일 저장…"),delegate{Approve(item,Panel);},true);
+                        FooterAction(actions,Localization.Text("거절"),delegate{Decide(item,false);},false);
+                    }else if(item.Prompt!=null && item.Thread==Data.ChatThread)FooterAction(actions,Localization.Text("대화 이어가기"),ShowMiniChat,true);
                     break;
             }
             if(actions.Children.Count>0)miniFooter.Children.Add(actions);
