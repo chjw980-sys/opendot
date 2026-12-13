@@ -29,3 +29,7 @@ UI 검사는 OpenDot.exe --self-test <시험폴더>, 합성 모델 연동 검사
 - **사내 채널 발행**. 관리자는 update-support/New-SignedChannel.ps1에 AppExe, OutputParent, SignerThumbprint, Notes를 전달합니다. 스크립트는 인증서 저장소의 RSA 개인키로 매니페스트에 서명하고 버전별 채널 폴더를 만듭니다. 개인키는 내보내지 않습니다. 공개키는 조직이 별도 확인 후 정책에 등록합니다.
 
 SUIT Regular/Medium/SemiBold 3종을 실행본에 내장했다. 작은 상태 글자는 13px, 홈 인사는 28px Medium으로 조정했다. 원본 커밋은 sun-typeface/SUIT의 55118d981336d8fce005eb62888c12c0568ef7b0이며 SIL Open Font License 1.1을 포함한다.
+
+## 1.2 업무 기록 화면
+
+왼쪽 메뉴에서 기능을 선택합니다. 좁은 창에서는 상단 선택 메뉴로 전환됩니다. 반복 추천에서 근거 기록을 펼치고, 브리핑에서 일정과 알림을 관리하며, 월간 생산성에서 해당 월의 수치와 원본을 확인할 수 있습니다.

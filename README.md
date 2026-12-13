@@ -4,9 +4,13 @@
 
 ## Windows용 OpenDot 화이트
 
-[Windows 설치형 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.1.1/OpenDot-Setup-x64.msi) · [휴대용 ZIP 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.1.1/OpenDot-White-win-x64.zip) · [릴리스 정보](https://github.com/chjw980-sys/opendot/releases/tag/v1.1.1)
+[Windows 설치형 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.2.0/OpenDot-Setup-x64.msi) · [휴대용 ZIP 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.2.0/OpenDot-White-win-x64.zip) · [릴리스 정보](https://github.com/chjw980-sys/opendot/releases/tag/v1.2.0)
 
 설치형은 MSI를 실행하고 시작 메뉴에서 **OpenDot White**를 여세요. 휴대용은 ZIP 전체를 풀고 **OpenDot.exe**를 실행하세요. OpenCode 엔진과 한글 서체가 함께 들어 있습니다. 목록 비교는 바로 사용할 수 있습니다. 모델과 대화하려면 홈 오른쪽 위 **설정**에서 OpenAI 호환 API 주소·키·모델명을 확인하고 **연결 테스트 후 저장**을 누르세요.
+
+홈에서 **업무 기록**을 열면 왼쪽 메뉴에서 아홉 기능으로 이동합니다. 좁은 창에서는 위쪽 선택 메뉴를 사용하세요. 아래는 예시 기록으로 실행한 화면입니다.
+
+![업무 기록의 아홉 화면](docs/v3/design/desktop/overview.png)
 
 [Windows 앱 소스 및 빌드 방법](desktop/README.md)
 
@@ -134,7 +138,3 @@ OpenDot은 사용자가 요청한 업무를 대화로 접수하고, 목표·진�
 | 검증과 배포 | [테스트 계획](docs/TEST_PLAN.md), [배포 계획](docs/DEPLOYMENT.md), [개발 상태](docs/DEVELOPMENT_STATE.md), [변경 이력](CHANGELOG.md) |
 
 UI 개발은 사내 환경에서도 가상 데이터로 시작할 수 있습니다. Python·라이브러리 공급, 사내 엔진 호출, Windows 백그라운드 실행과 배포는 설치본과 회사 정책으로 각각 확인합니다.
-
-
-
-

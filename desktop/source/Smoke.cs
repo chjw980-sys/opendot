@@ -157,13 +157,14 @@ namespace OpenDot {
                     var win=app.Windows.OfType<Window>().First(x=>x.Title=="업무 기록");
                     try{
                         var container=(DockPanel)win.Content;
-                        var filters=(StackPanel)container.Children[0];
+                        var main=(DockPanel)container.Children[1];
+                        var filters=(StackPanel)main.Children[0];
                         var search=filters.Children.OfType<TextBox>().Single();
                         search.Text="목록 비교";
-                        var rows=(StackPanel)((ScrollViewer)container.Children[1]).Content;
-                        historyOk=rows.Children.OfType<Button>().Count()==1;
+                        var rows=(StackPanel)((ScrollViewer)main.Children[1]).Content;
+                        historyOk=rows.Children.OfType<Border>().Count()==1;
                         search.Text="없는 항목 abc123";
-                        historyOk=historyOk && !rows.Children.OfType<Button>().Any();
+                        historyOk=historyOk && !rows.Children.OfType<Border>().Any();
                     }finally{win.Close();}
                 }));
                 Click(d.Find<Button>("HistoryTools"));Check(historyOk,"search real history without synthetic samples");
