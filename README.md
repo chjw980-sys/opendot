@@ -2,17 +2,21 @@
 
 ![OpenDot](docs/v2/design/assets/brand/wordmark-light.svg)
 
-## Windows용 OpenDot 화이트
+## 현재 Windows 컴패니언
 
-[Windows 설치형 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.2.0/OpenDot-Setup-x64.msi) · [휴대용 ZIP 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.2.0/OpenDot-White-win-x64.zip) · [릴리스 정보](https://github.com/chjw980-sys/opendot/releases/tag/v1.2.0)
+[휴대용 Windows ZIP 다운로드](https://github.com/chjw980-sys/opendot/releases/download/v1.3.0/OpenDot-Palette.zip)
 
-설치형은 MSI를 실행하고 시작 메뉴에서 **OpenDot White**를 여세요. 휴대용은 ZIP 전체를 풀고 **OpenDot.exe**를 실행하세요. OpenCode 엔진과 한글 서체가 함께 들어 있습니다. 목록 비교는 바로 사용할 수 있습니다. 모델과 대화하려면 홈 오른쪽 위 **설정**에서 OpenAI 호환 API 주소·키·모델명을 확인하고 **연결 테스트 후 저장**을 누르세요.
+ZIP 전체를 풀고 **OpenDot.exe**를 실행하세요. 바탕화면에 나타난 보라행성을 클릭하면 작은 대화창이 열립니다. 메시지를 보내고 같은 창에서 답변을 읽거나, 오른쪽 위 **↗**로 전체 대화창을 열 수 있습니다. 행성을 다시 클릭하면 작은 창이 닫힙니다.
 
-홈에서 **업무 기록**을 열면 왼쪽 메뉴에서 아홉 기능으로 이동합니다. 좁은 창에서는 위쪽 선택 메뉴를 사용하세요. 아래는 예시 기록으로 실행한 화면입니다.
+![작은 대화창 실제 화면](docs/v3/design/companion/mini.png)
 
-![업무 기록의 아홉 화면](docs/v3/design/desktop/overview.png)
+[행성](docs/v3/design/companion/planet.png) · [전체 대화창](docs/v3/design/companion/chat.png) · [모델 연결 설정](docs/v3/design/companion/settings.png)
 
-[Windows 앱 소스 및 빌드 방법](desktop/README.md)
+처음에는 전체 창의 **설정**에서 OpenAI 호환 API 주소·키·모델명을 확인하고 연결을 테스트하세요. 실행 엔진은 OpenCode입니다.
+
+업무 기록의 아홉 메뉴를 세 가지로 줄인 뒤, 현재 버전에서는 업무 관리 메뉴를 기본 화면에서 제거했습니다. 기존 저장 기록은 보존하며 백그라운드 색인과 외부 세션 모니터링은 시작하지 않습니다. 아래 V2·V3 문서는 설계와 이전 개발 경과입니다.
+
+디자인은 작은 창에서 바로 질문하는 Raycast Quick AI와 투명 소재를 제한적으로 사용하는 Apple의 가이드를 참고했습니다. [Raycast Quick AI](https://manual.raycast.com/ai/quick-ai) · [Apple Materials](https://developer.apple.com/design/human-interface-guidelines/materials)
 
 ## OpenDot V3 · 개인 업무 에이전트 설계
 

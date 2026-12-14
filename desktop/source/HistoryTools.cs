@@ -108,9 +108,9 @@ namespace OpenDot {
             DockPanel.SetDock(side,Dock.Left);body.Children.Add(side);
             rail.Children.Add(new Image{Source=Workspace.Icon,Width=40,Height=40,HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(9,0,0,6)});
             rail.Children.Add(FeatureTitle(Localization.Text("업무 기록"),21,"Text"));
-            var names=new[]{Localization.Text("전체 기록"),Localization.Text("기억과 동의 관리"),Localization.Text("반복 업무 추천"),"Agent · Skill",Localization.Text("출근 · 퇴근 브리핑"),Localization.Text("프로젝트 간 재사용"),Localization.Text("지식 관계"),Localization.Text("월간 생산성"),Localization.Text("프롬프트 개선")};
+            var names=new[]{Localization.Text("전체 기록"),FText("오늘 브리핑","Daily briefing"),FText("프롬프트 작성","Draft a prompt")};
             var mode=Options(names);mode.Name="FeatureMode";
-            var nav=new List<Button>();var icons=new[]{"◷","◇","↻","✦","☀","⇄","◎","▥","✎"};
+            var nav=new List<Button>();var icons=new[]{"◷","☀","✎"};
             for(int i=0;i<names.Length;i++){
                 int index=i;var button=ActionButton(icons[i]+"    "+names[i],delegate{mode.SelectedIndex=index;});
                 button.HorizontalAlignment=HorizontalAlignment.Stretch;button.HorizontalContentAlignment=HorizontalAlignment.Left;
@@ -127,37 +127,16 @@ namespace OpenDot {
             Action render=null;
             render=delegate{
                 heading.Text=names[mode.SelectedIndex];
-                query.Visibility=(mode.SelectedIndex==7)?Visibility.Collapsed:Visibility.Visible;
-                ((FrameworkElement)top.Children[top.Children.Count-2]).Visibility=query.Visibility;
                 for(int i=0;i<nav.Count;i++){nav[i].Background=Color(i==mode.SelectedIndex?"Accent":"Surface");nav[i].Foreground=Color(i==mode.SelectedIndex?"OnAccent":"Body");}
                 list.Children.Clear();var now=DateTime.Now;
                 var records=Data.Items.Where(e=>!e.Demo).OrderByDescending(e=>e.Created).ToList();
                 var allowed=k.Allowed(records);
                 Func<string,bool> matches=s=>(s??"").IndexOf(query.Text,StringComparison.OrdinalIgnoreCase)>=0;
-                Action<Entry> source=e=>list.Children.Add(ActionButton(Localization.Text("원본 보기 · ")+e.Title,delegate{InspectSource(w,e);}));
                 switch(mode.SelectedIndex){
                     case 0:
-                        foreach(var day in records.Where(e=>matches(e.Title+" "+e.Body+" "+e.Prompt)).GroupBy(e=>e.Created.Date)){var card=FeatureCard(list,FeatureDate(day.Key),null);foreach(var row in day)FeatureSource(card,row,State(row));}break;
-                    case 1:
-                        var pause=new CheckBox{Content=Localization.Text("유휴 기억 색인 일시 정지"),IsChecked=k.PauseDream};list.Children.Add(pause);
-                        pause.Click+=delegate{k.PauseDream=pause.IsChecked==true;SaveKnowledge();};
-                        list.Children.Add(Label(k.Indexed==default(DateTime)?Localization.Text("아직 유휴 색인 전"):(Localization.Text("최근 유휴 색인 · ")+k.Indexed.ToString("MM.dd HH:mm")),13,"Muted"));
-                        foreach(var e in records.Where(e=>matches(e.Title+" "+e.Prompt))){
-                            var row=e;bool on=k.Memory.Any(m=>m.Id==row.Id);
-                            var card=FeatureCard(list,row.Title,row.Created.ToString("yyyy.MM.dd"));FeatureAction(card,(on?Localization.Text("기억 사용 중"):Localization.Text("사용 동의")),delegate{EditMemory(w,row);render();},!on);
-                        }break;
-                    case 2: RenderDiscovery(w,list,k,allowed,now,matches,source,render);break;
-                    case 3: RenderPairs(w,list,k,allowed,matches,render);break;
-                    case 4: RenderBrief(w,list,k,allowed,now,matches,source,render);break;
-                    case 5: RenderReuse(list,k,allowed,matches,source);break;
-                    case 6:
-                        foreach(var group in allowed.Select(e=>new{Entry=e,Link=k.Memory.First(m=>m.Id==e.Id)}).GroupBy(x=>new{x.Link.Project,x.Link.Kind,x.Link.Note,x.Link.Confirmed})){
-                            string line=group.Key.Project+" → "+Localization.Text(group.Key.Kind)+" · "+group.Key.Note+(group.Key.Confirmed?Localization.Text(" · 사용자 확인"):Localization.Text(" · 미확인"));
-                            if(!matches(line))continue;
-                            var relation=FeatureCard(list,group.Key.Project+"   →   "+Localization.Text(group.Key.Kind),group.Key.Note);foreach(var item in group)FeatureSource(relation,item.Entry,group.Key.Confirmed?FText("확인됨","Confirmed"):"");
-                        }break;
-                    case 7: RenderMetrics(w,list,k,allowed,now);break;
-                    case 8:
+                        foreach(var day in records.Where(e=>matches(e.Title+" "+e.Body+" "+e.Prompt)).GroupBy(e=>e.Created.Date)){var card=FeatureCard(list,FeatureDate(day.Key),null);foreach(var row in day){FeatureSource(card,row,State(row));var entry=row;FeatureAction(card,Localization.Text("기억과 동의 관리"),delegate{EditMemory(w,entry);render();},false);}}break;
+                    case 1: RenderBrief(w,list,k,allowed,now,matches,null,render);break;
+                    case 2:
                         var compose=FeatureCard(list,FText("초안 쓰기","Draft a prompt"),FText("원문과 개선안을 비교하고 대화에 넣을 문안을 고르세요.","Compare the original and the revision before adding one to chat."));
                         FeatureAction(compose,Localization.Text("새 문안 작성"),delegate{ComposeImproved(w,null);},true);
                         var examples=FeatureCard(list,FText("성공 기록에서 시작","Use a successful task"),null);

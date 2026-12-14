@@ -12,7 +12,7 @@ namespace OpenDot {
         enum MiniPage { Inbox, Progress, Answer, Review, Chat }
         MiniPage miniPage;
         Entry miniItem,bubbleItem;
-        readonly TextBlock miniTitle=new TextBlock{FontSize=19,FontWeight=FontWeights.Medium,VerticalAlignment=VerticalAlignment.Center};
+        readonly TextBlock miniTitle=new TextBlock{FontSize=15,FontWeight=FontWeights.Medium,VerticalAlignment=VerticalAlignment.Center};
         readonly ScrollViewer miniScroll=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
         readonly StackPanel miniFooter=new StackPanel();
         Button miniBack;
@@ -20,17 +20,24 @@ namespace OpenDot {
 
         Window CreatePanel(){
             miniTitle.Foreground=Color("Text");
-            var layout=new DockPanel{Margin=new Thickness(15)};
+            var layout=new DockPanel{Margin=new Thickness(21)};
             var header=new DockPanel{Margin=new Thickness(0,0,0,8)};
             miniBack=ActionButton("‹",ShowInbox);miniBack.ToolTip=Localization.Text("알림 목록");miniBack.Padding=new Thickness(9,3,9,3);miniBack.Margin=new Thickness(0,0,7,0);
             DockPanel.SetDock(miniBack,Dock.Left);header.Children.Add(miniBack);
-            var close=ActionButton(Localization.Text("닫기"),delegate{Panel.Hide();});close.Padding=new Thickness(9,4,9,4);
-            DockPanel.SetDock(close,Dock.Right);header.Children.Add(close);header.Children.Add(miniTitle);
+            var close=ActionButton("×",delegate{Panel.Hide();});close.ToolTip=Localization.Text("닫기");System.Windows.Automation.AutomationProperties.SetName(close,Localization.Text("닫기"));close.Width=28;close.Height=28;close.Padding=new Thickness(0);
+            DockPanel.SetDock(close,Dock.Right);header.Children.Add(close);
+            var expand=ActionButton("↗",delegate{Panel.Hide();OpenChat();});expand.ToolTip=Localization.Text("전체 창 열기");
+            System.Windows.Automation.AutomationProperties.SetName(expand,Localization.Text("전체 창 열기"));
+            expand.Padding=new Thickness(0);expand.Width=28;expand.Height=28;expand.Margin=new Thickness(0,0,6,0);DockPanel.SetDock(expand,Dock.Right);header.Children.Add(expand);
+            var mark=new Image{Source=Workspace.Icon,Width=24,Height=24,Margin=new Thickness(0,0,8,0)};DockPanel.SetDock(mark,Dock.Left);header.Children.Add(mark);header.Children.Add(miniTitle);
             DockPanel.SetDock(header,Dock.Top);layout.Children.Add(header);
             DockPanel.SetDock(miniFooter,Dock.Bottom);layout.Children.Add(miniFooter);
             miniComposer=new DockPanel{Margin=new Thickness(0,7,0,0)};
             DockPanel.SetDock(miniComposer,Dock.Bottom);layout.Children.Add(miniComposer);
-            DockPanel.SetDock(miniSend,Dock.Right);miniComposer.Children.Add(miniSend);miniComposer.Children.Add(miniInput);
+            DockPanel.SetDock(miniSend,Dock.Right);miniComposer.Children.Add(miniSend);var field=new Grid();field.Children.Add(miniInput);
+            var hint=Label(Localization.Text("OpenDot에게 메시지"),15,"Muted");hint.VerticalAlignment=VerticalAlignment.Center;hint.Margin=new Thickness(12,0,0,0);hint.IsHitTestVisible=false;field.Children.Add(hint);
+            miniInput.TextChanged+=delegate{hint.Visibility=miniInput.Text.Length==0?Visibility.Visible:Visibility.Collapsed;};miniInput.FontSize=16;miniInput.Padding=new Thickness(12);miniComposer.Children.Add(field);
+            miniSend.Background=Color("Accent");miniSend.Foreground=Color("OnAccent");
             miniScroll.Content=panelRows;layout.Children.Add(miniScroll);
             System.Windows.Automation.AutomationProperties.SetName(miniBack,Localization.Text("알림 목록으로"));
             System.Windows.Automation.AutomationProperties.SetName(miniInput,Localization.Text("OpenDot에게 메시지"));
@@ -43,11 +50,11 @@ namespace OpenDot {
             var window=new Window{Title=Localization.Text("OpenDot 컴패니언"),Topmost=true,ShowInTaskbar=false,ResizeMode=ResizeMode.NoResize,
                 WindowStyle=WindowStyle.None,AllowsTransparency=true,Background=Brushes.Transparent,FontFamily=Workspace.FontFamily,
                 FontSize=14,UseLayoutRounding=true,SnapsToDevicePixels=true,Content=new Border{Background=Color("Panel"),BorderBrush=Color("Line"),
-                BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(16),Child=layout}};
+                BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(23),Child=layout}};
             window.Closing+=delegate(object sender,CancelEventArgs e){if(!closing){e.Cancel=true;window.Hide();}};
             window.PreviewKeyDown+=delegate(object sender,KeyEventArgs e){
                 if(e.Key!=Key.Escape)return;
-                e.Handled=true;if(miniPage==MiniPage.Inbox)window.Hide();else ShowInbox();
+                e.Handled=true;if(miniPage==MiniPage.Inbox || miniPage==MiniPage.Chat)window.Hide();else ShowInbox();
             };
             ((Button)Orb.FindName("BubbleOpen")).Click+=delegate{
                 var item=bubbleItem;HideBubble();
@@ -63,7 +70,7 @@ namespace OpenDot {
         }
         void TogglePanel(){
             if(Panel.IsVisible){Panel.Hide();return;}
-            ShowInbox();Panel.Show();Panel.Activate();
+            Panel.Show();Panel.Activate();ShowMiniChat();
         }
         void ShowInbox(){miniItem=null;miniPage=MiniPage.Inbox;DrawPanel();miniScroll.ScrollToTop();}
         void OpenMiniItem(Entry row){
@@ -93,7 +100,7 @@ namespace OpenDot {
                 else{miniItem=null;miniPage=MiniPage.Inbox;}
             }
             panelRows.Children.Clear();miniFooter.Children.Clear();
-            miniBack.Visibility=miniPage==MiniPage.Inbox?Visibility.Collapsed:Visibility.Visible;
+            miniBack.Visibility=miniPage==MiniPage.Inbox || miniPage==MiniPage.Chat?Visibility.Collapsed:Visibility.Visible;
             miniComposer.Visibility=miniPage==MiniPage.Chat?Visibility.Visible:Visibility.Collapsed;
             var actions=new WrapPanel{Margin=new Thickness(0,8,0,0)};
             double width,minHeight,maxHeight;
@@ -103,11 +110,11 @@ namespace OpenDot {
                     foreach(var e in Ordered().Where(x=>Order(x)<3))AddRow(panelRows,e,OpenMiniItem);
                     if(panelRows.Children.Count==0)panelRows.Children.Add(Label(Localization.Text("새 소식이 없습니다."),14,"Muted"));
                     FooterAction(actions,Localization.Text("메시지 쓰기"),ShowMiniChat,true);
-                    FooterAction(actions,Localization.Text("전체 창 열기"),delegate{Panel.Hide();ShowPage("today");},false);
+                    FooterAction(actions,Localization.Text("전체 창 열기"),delegate{Panel.Hide();OpenChat();},false);
                     break;
                 case MiniPage.Chat:
-                    width=464;minHeight=280;maxHeight=512;miniTitle.Text=Localization.Text("OpenDot 대화");
-                    Conversation(panelRows);
+                    width=440;minHeight=124;maxHeight=512;miniTitle.Text="OpenDot";
+                    if(Data.Items.Any(x=>x.Prompt!=null && x.Thread==Data.ChatThread))Conversation(panelRows);
                     break;
                 default:
                     bool review=miniPage==MiniPage.Review,progress=miniPage==MiniPage.Progress;

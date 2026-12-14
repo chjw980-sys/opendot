@@ -117,19 +117,19 @@ namespace OpenDot {
             planet.Click += delegate{if(!dragged) TogglePanel();dragged=false;};
             bubbleTimer.Interval=TimeSpan.FromSeconds(4);
             bubbleTimer.Tick+=delegate{HideBubble();};
-            PlaceOrb(); Refresh(); InitializeKnowledge(); InitializeMonitor();
+            PlaceOrb(); Refresh();
         }
         internal void Start(bool showTray) {
             if(showTray) {
                 trayIcon=System.Drawing.Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
                 tray=new Forms.NotifyIcon {Text=Localization.Text("OpenDot · 로컬 모드"),Icon=trayIcon};
                 var menu=new Forms.ContextMenuStrip();
-                menu.Items.Add(Localization.Text("오늘의 업무"),null,delegate{ShowPage("today");});
-                menu.Items.Add(Localization.Text("알림 패널"),null,delegate{TogglePanel();});
+                menu.Items.Add(Localization.Text("전체 창 열기"),null,delegate{OpenChat();});
+                menu.Items.Add(Localization.Text("설정"),null,delegate{OpenChat();OpenSettings();});
                 menu.Items.Add(Localization.Text("종료"),null,delegate{Exit();});
-                tray.ContextMenuStrip=menu;tray.DoubleClick+=delegate{ShowPage("today");};tray.Visible=true;
+                tray.ContextMenuStrip=menu;tray.DoubleClick+=delegate{OpenChat();};tray.Visible=true;
             }
-            Workspace.Show(); Orb.Show();
+            if(!showTray)Workspace.Show(); Orb.Show();
             if(showTray)InstallCompanionShortcut();
         }
         internal T Find<T>(string name) where T:class {return (T)Workspace.FindName(name);}
@@ -215,7 +215,9 @@ namespace OpenDot {
         }
         void Conversation(StackPanel area){
             var turns=Data.Items.Where(x=>x.Prompt!=null && x.Thread==Data.ChatThread).Reverse().ToList();
-            if(turns.Count==0){area.Children.Add(Label(Localization.Text("무엇을 함께할까요?"),24,"Text"));return;}
+            if(turns.Count==0){var welcome=new StackPanel{HorizontalAlignment=HorizontalAlignment.Center,Margin=new Thickness(8,18,8,16)};
+                welcome.Children.Add(new Image{Source=art["idle"],Height=70,Stretch=Stretch.Uniform});
+                welcome.Children.Add(Label(Localization.Text("무엇을 함께할까요?"),21,"Text"));area.Children.Add(welcome);return;}
             foreach(var turn in turns){
                 area.Children.Add(new Border{HorizontalAlignment=HorizontalAlignment.Right,MaxWidth=500,CornerRadius=new CornerRadius(15),Background=Color("Surface"),
                     Padding=new Thickness(14,6,14,4),Margin=new Thickness(32,12,0,10),Child=Label(turn.Prompt,15,"Text")});

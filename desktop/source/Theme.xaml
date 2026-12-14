@@ -1,13 +1,13 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-  <SolidColorBrush x:Key="Canvas" Color="#FAF9F6"/>
-  <SolidColorBrush x:Key="Panel" Color="#FFFFFF"/>
-  <SolidColorBrush x:Key="Surface" Color="#F1F0EC"/>
-  <SolidColorBrush x:Key="Control" Color="#EBE9E5"/>
-  <SolidColorBrush x:Key="Line" Color="#CEC9C2"/>
+  <SolidColorBrush x:Key="Canvas" Color="#F6F6F8"/>
+  <SolidColorBrush x:Key="Panel" Color="#FAFCFCFD"/>
+  <SolidColorBrush x:Key="Surface" Color="#CFFFFFFF"/>
+  <SolidColorBrush x:Key="Control" Color="#CCFFFFFF"/>
+  <SolidColorBrush x:Key="Line" Color="#C0BEC7DC"/>
   <SolidColorBrush x:Key="Text" Color="#27262A"/>
   <SolidColorBrush x:Key="Body" Color="#454347"/>
   <SolidColorBrush x:Key="Muted" Color="#686469"/>
-  <SolidColorBrush x:Key="Accent" Color="#675086"/>
+  <SolidColorBrush x:Key="Accent" Color="#6346A5"/>
   <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF"/>
   <SolidColorBrush x:Key="Progress" Color="#866019"/>
   <SolidColorBrush x:Key="Thinking" Color="#366882"/>
@@ -19,7 +19,7 @@
     <Setter Property="FontWeight" Value="Medium"/><Setter Property="Padding" Value="16,9"/>
     <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-      <Border Name="Shell" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+      <Border Name="Shell" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="12" Padding="{TemplateBinding Padding}">
         <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
       </Border>
       <ControlTemplate.Triggers>

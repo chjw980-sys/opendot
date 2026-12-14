@@ -1,19 +1,19 @@
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="OpenDot" Width="780" Height="690" MinWidth="530" MinHeight="485" Background="{DynamicResource Canvas}" Foreground="{DynamicResource Text}" FontSize="14" TextOptions.TextFormattingMode="Display" WindowStartupLocation="CenterScreen" UseLayoutRounding="True">
  <DockPanel Background="{DynamicResource Canvas}">
-  <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="26,12,26,8">
+  <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Surface}" BorderThickness="1" CornerRadius="18" Margin="14,12,14,0" Padding="16,10">
    <StackPanel>
-    <DockPanel Margin="0,0,0,12">
+    <DockPanel Margin="0">
      <StackPanel Orientation="Horizontal" DockPanel.Dock="Left"><Image Name="Mark" Width="30" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="opendot." FontFamily="Segoe UI" Margin="8,0,0,0" FontSize="24" FontWeight="Bold"/></StackPanel>
      <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
       <CheckBox Name="Quiet" Content="방해 금지" Foreground="{DynamicResource Muted}" Margin="0,0,14,0" VerticalAlignment="Center"/>
-      <Button Name="MoreTools" Content="도구" Padding="8,4" Background="Transparent"/>
-      <Button Name="HistoryTools" Content="업무 기록" Padding="8,4" Background="Transparent"/>
+      <Button Name="MoreTools" Visibility="Collapsed" Content="도구" Padding="8,4" Background="Transparent"/>
+      <Button Name="HistoryTools" Visibility="Collapsed" Content="업무 기록" Padding="8,4" Background="Transparent"/>
       <Button Name="ApiSettings" Content="설정" Padding="9,4" Background="Transparent" ToolTip="모델 API 설정"/>
-      <Button Name="ShowOrb" Content="알림" Padding="9,4" Background="Transparent"/>
+      <Button Name="ShowOrb" Visibility="Collapsed" Content="알림" Padding="9,4" Background="Transparent"/>
       <Button Name="Quit" FontFamily="Segoe MDL2 Assets" Content="&#xE7E8;" AutomationProperties.Name="앱 종료" ToolTip="앱 종료" Padding="9,4" Background="Transparent"/>
      </WrapPanel>
     </DockPanel>
-    <UniformGrid Columns="4" Rows="1">
+    <UniformGrid Visibility="Collapsed" Columns="4" Rows="1">
      <Button Name="TodayButton" Content="홈" Padding="8,6" Margin="0,0,3,0"/>
      <Button Name="ChatButton" Content="대화" Padding="8,6" Margin="3,0"/>
      <Button Name="ProjectButton" Content="프로젝트" Padding="8,6" Margin="3,0"/>
@@ -24,7 +24,7 @@
   <Border Name="Composer" DockPanel.Dock="Bottom" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="17" Margin="26,5,26,17" Padding="12,8" Background="{DynamicResource Surface}">
     <StackPanel>
       <DockPanel>
-        <Button Name="SendChat" DockPanel.Dock="Right" Content="↑" FontSize="19" Padding="10,2" Margin="8,0,0,0" VerticalAlignment="Bottom" AutomationProperties.Name="메시지 보내기" ToolTip="보내기 · Enter"/>
+        <Button Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" Name="SendChat" DockPanel.Dock="Right" Content="↑" FontSize="19" Padding="10,2" Margin="8,0,0,0" VerticalAlignment="Bottom" AutomationProperties.Name="메시지 보내기" ToolTip="보내기 · Enter"/>
         <Grid>
           <TextBox Name="ChatInput" Background="Transparent" BorderThickness="0" Padding="4,6" MinHeight="34" MaxHeight="92" MaxLength="24000" AutomationProperties.Name="OpenDot에게 메시지" VerticalScrollBarVisibility="Auto">
             <TextBox.Template><ControlTemplate TargetType="TextBox"><ScrollViewer Name="PART_ContentHost" Margin="4,6"/></ControlTemplate></TextBox.Template>
@@ -36,8 +36,8 @@
       </DockPanel>
       <DockPanel>
         <Button Name="CancelChat" Content="요청 중단" DockPanel.Dock="Right" Padding="6,3"/>
-        <Button Name="EngineTerminal" DockPanel.Dock="Right" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="13" Padding="6,3" ToolTip="선택한 폴더에서 OpenCode 터미널 열기"/>
-        <Button Name="ChatFolder" HorizontalAlignment="Left" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="13" Padding="4,3" ToolTip="OpenCode가 사용할 작업 폴더 선택"/>
+        <Button Name="EngineTerminal" Visibility="Collapsed" DockPanel.Dock="Right" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="13" Padding="6,3" ToolTip="선택한 폴더에서 OpenCode 터미널 열기"/>
+        <Button Name="ChatFolder" Visibility="Collapsed" HorizontalAlignment="Left" Background="Transparent" Foreground="{DynamicResource Muted}" FontSize="13" Padding="4,3" ToolTip="OpenCode가 사용할 작업 폴더 선택"/>
       </DockPanel>
     </StackPanel>
   </Border>

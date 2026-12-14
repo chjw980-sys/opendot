@@ -89,8 +89,8 @@ namespace OpenDot {
             try{saved=ApiProfile.Load(ProfileFile);}catch(Exception){unreadable=true;}
             var initial=saved??ApiProfile.Detect();
             var box=new StackPanel{Margin=new Thickness(24)};
-            var dialog=new Window{Title=Localization.Text("OpenDot 설정"),Owner=Workspace,Width=438,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
-                WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Color("Canvas"),FontFamily=Workspace.FontFamily,Content=box};
+            var dialog=new Window{Title=Localization.Text("OpenDot 설정"),Owner=Workspace,Width=460,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,
+                WindowStartupLocation=WindowStartupLocation.CenterOwner,Background=Color("Canvas"),FontFamily=Workspace.FontFamily,Content=new Border{Margin=new Thickness(14),CornerRadius=new CornerRadius(20),Background=Color("Surface"),BorderBrush=Color("Line"),BorderThickness=new Thickness(1),Child=box}};
             box.Children.Add(Label(Localization.Text("모델 연결"),22,"Text"));
             box.Children.Add(Label(Localization.Text("OpenAI 호환 API의 기본 주소와 모델 ID를 입력하세요."),14,"Body"));
             var address=new TextBox{Text=initial.Address??"",AcceptsReturn=false,Padding=new Thickness(10),ToolTip=Localization.Text("https://호스트/v1")};

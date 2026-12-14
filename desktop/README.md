@@ -1,4 +1,8 @@
-# OpenDot Windows 데스크톱
+# OpenDot Windows 컴패니언
+
+현재 동작과 화면은 [프로젝트 README](../README.md)를 참고하세요. Windows x64에서 ./build.ps1을 실행해 빌드합니다.
+
+## 이전 버전 개발 기록
 
 Windows x64에서 PowerShell로 ./build.ps1을 실행하면 .NET Framework WPF 앱 OpenDot.exe가 생성됩니다. 릴리스 ZIP의 engine 폴더를 실행 파일 옆에 두세요. 홈에서 설정을 열어 모델을 연결합니다.
 
